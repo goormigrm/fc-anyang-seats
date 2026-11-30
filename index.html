@@ -452,12 +452,13 @@ const STADIUM = STADIUMS[new URLSearchParams(location.search).get('s')] ? new UR
 // 시험 페이지(11/17): ?s=<구장>&test=<원정 팀의 구장 키> (예: ?s=jeonbuk&test=seoul = 전북현대 vs FC서울). 안양 경기가 아닌 경기를 시험으로 집계, 발행, 공유하는 숨은 주소(사이트 어디에도 링크 없음)
 // 입력값(이 브라우저), 발행 데이터(data 브랜치 test/<구장>/)가 안양 현황판과 따로이고, 기본 주소의 최근 구장 따라가기, 경기별 기록, 링크 미리보기(og)에 들어가지 않음. 구장 총석(max.json)은 실제 구장 것을 같이 씀
 // 시험 페이지의 원정 팀: 원정 구장 팀(STADIUMS) 또는 구장이 없는 팀(GUESTS: 11/17 수원삼성 vs 경남FC 시험 ?s=suwon&test=gyeongnam)
-const GUESTS = { gyeongnam: { host: '경남FC', name: '경남', color: 'red' }, gwangju: { host: '광주FC', name: '광주', color: 'yellow' }, daejeon: { host: '대전하나시티즌', name: '대전', color: 'green', ours: ['SA', 'SB', 'SC', 'SD', 'SE', 'SF'] } };  // ours: 그 경기 원정석 구역 (11/25 대전전 원정석 = 남측 A~F)  // 대전: 11/28 서울 vs 대전 시험(11/25 일반 예매), 구단 색 중 초록(하나)
+// comp: K리그1 이 아닌 대회(11/30 사용자: 12/02 ACL 서울 vs 멜버른, 전북 vs 감바 시험 페이지)
+const GUESTS = { gyeongnam: { host: '경남FC', name: '경남', color: 'red' }, melbourne: { host: '멜버른 빅토리 FC', name: '멜버른', color: 'blue', comp: 'ACL2' }, gamba: { host: '감바 오사카', name: '감바', color: 'blue', comp: 'ACLE' }, gwangju: { host: '광주FC', name: '광주', color: 'yellow' }, daejeon: { host: '대전하나시티즌', name: '대전', color: 'green', ours: ['SA', 'SB', 'SC', 'SD', 'SE', 'SF'] } };  // ours: 그 경기 원정석 구역 (11/25 대전전 원정석 = 남측 A~F)  // 대전: 11/28 서울 vs 대전 시험(11/25 일반 예매), 구단 색 중 초록(하나)
 const TESTKEY = AWAY && (STADIUMS[new URLSearchParams(location.search).get('test')] || GUESTS[new URLSearchParams(location.search).get('test')]) ? new URLSearchParams(location.search).get('test') : '', TG = TESTKEY && (STADIUMS[TESTKEY] || GUESTS[TESTKEY]), TEST = TG && TG.host;
 const VENUE = AWAY ? STADIUMS[STADIUM].venue : '안양종합운동장', HOST = AWAY ? STADIUMS[STADIUM].host : 'FC안양', DATA = (TEST ? 'test/' : '') + (AWAY ? STADIUM + '/' : ''), MAXDATA = AWAY ? STADIUM + '/' : '';
 // 보내기 스크립트가 보내는 경기장 이름은 마지막 낱말뿐일 수 있음('울산 문수 월드컵경기장' -> '월드컵경기장', 11/27 램프 '다른 구장 예매 화면'): 빈칸을 빼고 서로 포함하면 같은 구장
 const VENUES = [VENUE, ...(AWAY && STADIUMS[STADIUM].venueAlt || [])], sameVenue = v => { const f = x => x.replace(/\s/g, ''); return !!v && VENUES.some(w => f(w).includes(f(v)) || f(v).includes(f(w))); };
-const GUEST = TEST || 'FC안양', WANT = TEST ? TG.name : '안양';  // 원정 팀, 받은 글자에 있어야 할 원정 팀 이름
+const GUEST = TEST || 'FC안양', WANT = TEST ? TG.name : '안양', COMP = TEST && TG.comp || 'K리그1';  // 원정 팀, 받은 글자에 있어야 할 원정 팀 이름
 const KEY = 'fc-anyang-seat-status' + (AWAY ? '-' + STADIUM : '') + (TEST ? '-test' : ''), FULL = AWAY ? 0 : 11542, W = 1280, H = 1062, FONT = "'Malgun Gothic','Apple SD Gothic Neo',sans-serif";
 // 지도: 경기장 중심 (CX, CY), 직선 반길이 L, 스탠드 안쪽/바깥 반지름 RI/RO
 const CX = 600, CY = 375, L = 240, RI = 285, RO = AWAY ? 372 : 360;
@@ -1122,7 +1123,7 @@ function build(story) {
   if (!story) return defs + `<rect width="${W}" height="${H}" fill="#fff"/><rect width="${W}" height="170" fill="#3e1a78"/>`
     + (TEST ? '' : `<image href="${emb}" x="30" y="16" width="92" height="93"/>`)
     + text(TEST ? 40 : 140, 60, title + ' 예매 현황', 28, '#fff', 700, 'start')
-    + text(TEST ? 40 : 140, 92, [when, VENUE, TEST ? 'K리그1 · 시험 집계' : AWAY ? 'K리그1 · 원정' : 'K리그1'].filter(Boolean).join(' · '), 15, '#f1ecfa', 400, 'start')
+    + text(TEST ? 40 : 140, 92, [when, VENUE, TEST ? COMP + ' · 시험 집계' : AWAY ? 'K리그1 · 원정' : 'K리그1'].filter(Boolean).join(' · '), 15, '#f1ecfa', 400, 'start')
     + text(1250, 56, at, 13, '#fff', 600, 'end')
     + text(1250, 80, state.crowd != null ? `관중은 연맹 공식 발표 · 구역 색은 ${SELLER} 마지막 집계 기준` : `${SELLER} 등급/좌석 선택 화면 잔여석 기준`, 13, '#e4dcf5', 400, 'end')
     + text(1250, 104, phase(), 14, '#fde68a', 700, 'end')
@@ -1138,7 +1139,7 @@ function build(story) {
     + (TEST ? '' : `<image href="${emb}" x="490" y="200" width="100" height="101"/>`)
     + text(540, 385, title, 58, '#fff', 700)
     + text(540, 440, [when, VENUE].filter(Boolean).join(' · '), 30, '#f1ecfa')
-    + text(540, 486, [TEST ? 'K리그1 예매 현황 (시험)' : AWAY ? 'K리그1 원정 예매 현황' : 'K리그1 예매 현황', at].filter(Boolean).join(' · '), 26, '#e4dcf5')
+    + text(540, 486, [TEST ? COMP + ' 예매 현황 (시험)' : AWAY ? 'K리그1 원정 예매 현황' : 'K리그1 예매 현황', at].filter(Boolean).join(' · '), 26, '#e4dcf5')
     + text(540, 526, phase(), 24, '#fde68a', 700)
     + sums.map((c, i) => scard(30 + i * 345, c)).join('')
     + `<rect x="20" y="760" width="1040" height="660" rx="24" fill="#f7f8fa" stroke="#eceff3"/>`
@@ -1435,7 +1436,7 @@ function record() {
   const t = stats(), kst = s => s ? (s.length > 10 ? s + ':00+09:00' : s) : null, none = t.empty.length + t.off.length >= SECTIONS.length;  // none: 구역 숫자가 하나도 없음 (예매를 모름)
   return {
     app: 'fc-anyang-seats', version: 1, updatedAt: kst(state.at),
-    match: { opponent: state.opp || null, kickoff: kst(state.date), venue: VENUE, home: HOST, away: AWAY ? GUEST : state.opp || null, ...(TEST && { test: true }), competition: 'K리그1', attendance: state.crowd ?? null, awayAttendance: state.crowdAway ?? null },
+    match: { opponent: state.opp || null, kickoff: kst(state.date), venue: VENUE, home: HOST, away: AWAY ? GUEST : state.opp || null, ...(TEST && { test: true }), competition: COMP, attendance: state.crowd ?? null, awayAttendance: state.crowdAway ?? null },
     capacity: t.cap || null, available: none ? null : t.avail, booked: t.cap && !none ? t.booked : null,  // 원정 구장은 판매 구역 총석 합 (총석을 모르면 null)
     awayCapacity: t.awayCap || null, awayBooked: t.awayCap ? t.awayBooked : null,  // 원정석 쪽 (홈 경기 원정석, 원정 경기 안양 응원 쪽). 홈석 = 전체 - 원정석
     ...(AWAY && { awayRemain: state.awayGrade ?? null, groups: Object.entries(state.groups).map(([name, g]) => ({ name, ids: g.ids, remain: g.remain })) }),  // groups: 놀티켓 등급 묶음 (묶음 잔여만 아는 구역은 sections[].remainGuess)
@@ -2253,7 +2254,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.11.30 14:31';
+const APP_VERSION = '2026.11.30 14:36';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
@@ -2429,7 +2430,7 @@ const toggleEdit = () => { try { localStorage.setItem(EDIT, editing ? '0' : '1')
 addEventListener('keydown', e => { if (!embed && !MOBILE && e.ctrlKey && e.shiftKey && e.code === 'KeyE') { e.preventDefault(); toggleEdit(); } });
 $('viewMode').onclick = toggleEdit;
 // 시험 페이지(안양 경기가 아닌 경기의 시험 집계)로 가는 링크: 보기 화면에는 없고 입력 화면 '그 밖의 기능'에만. 새 시험 페이지를 만들면 여기에 [구장, 원정 팀] 한 줄
-const TEST_PAGES = [['jeonbuk', 'seoul'], ['incheon', 'gangwon'], ['seoul', 'daejeon'], ['ulsan', 'jeonbuk'], ['pohang', 'gwangju']];  // 인천 vs 울산(11/21)은 끝남: 같은 test/incheon 자리를 강원전(11/29)이 씀
+const TEST_PAGES = [['seoul', 'melbourne'], ['jeonbuk', 'gamba'], ['incheon', 'gangwon'], ['ulsan', 'jeonbuk'], ['pohang', 'gwangju']];  // 서울 vs 대전, 전북 vs 서울은 끝남: 같은 test/seoul, test/jeonbuk 자리를 12/02 ACL 경기가 씀  // 인천 vs 울산(11/21)은 끝남: 같은 test/incheon 자리를 강원전(11/29)이 씀
 $('testPages').innerHTML = [...TEST_PAGES.map(([s, t]) => [`?s=${s}&test=${t}`, `${STADIUMS[s].host} vs ${(STADIUMS[t] || GUESTS[t]).host}`]), ['./', 'FC안양 현황판 (시험 아님)']]
   .map(([q, n]) => `<a href="${q}#edit">${esc(nick(n))}</a>`).join(' · ');
 portrait.addEventListener('change', render);
