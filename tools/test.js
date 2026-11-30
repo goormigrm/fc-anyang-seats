@@ -570,7 +570,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
       ['jeonbuk', 104, 11, H2('전북현대', '전주월드컵경기장') + 'S원정\n500 석\nS-1C구역\n120 석\nE일반2A구역\n30 석\n1A구역\n7 석', { S1C: 120, E2A: 30 }, '1A'],
       ['incheon', 62, 7, H2('인천유나이티드', '인천축구전용경기장') + '원정석\n1142 석\nN1구역\n144 석\nE3구역\n90 석\nW5구역\n10 석', { N1: 144, E3: 90, W5: 10 }, ''],
       ['pohang', 63, 7, H2('포항스틸러스', '포항스틸야드') + '청암E1구역\n100 석\nA1구역\n50 석\n데크석\n20 석\n퍼스트클래스석\n12 석\n퍼스트클래스 구역\n12 석\n프레스티지 테이블(1인)\n7 석\n프레스티지 테이블(2인)\n26 석\nT2 테이블(1인)\n1 석\nT2 테이블(2인)\n60 석', { E1: 100, A1: 50, 데크석: 20, 퍼스트클래스석: 12, 프레스티지테이블: 33, T2: 61 }, ''],
-      ['seoul', 86, 3, H2('FC서울', '서울월드컵경기장') + 'E-A구역\n80 석\nSC구역\n40 석', { EA: 80, SC: 40 }, ''],
+      ['seoul', 86, 6, H2('FC서울', '서울월드컵경기장') + 'E-A구역\n80 석\nSC구역\n40 석', { EA: 80, SC: 40 }, ''],
       ['ulsan', 117, 11, H2('울산HD', '울산문수축구경기장') + 'N1구역\n120 석\nE13구역\n50 석\n프리미엄 테이블석\n10 석', { N1: 120, E13: 50, 프리미엄석: 10 }, ''],
       ['suwon', 62, 3, H2('수원삼성', '수원월드컵경기장') + 'S3구역\n20 석\nE5구역\n40 석', { S3: 20, E5: 40 }, ''],
       ['suwonfc', 38, 13, H2('수원FC', '수원종합운동장') + 'S7구역\n30 석\nVIP석\n5 석', { S7: 30, VIP석: 5 }, ''],
@@ -738,7 +738,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     const pg = await open(b, { url: URL + '?s=ulsan&test=jeonbuk#edit' });
     const at = async id => { const bb = await pg.locator(`#board [data-z="${id}"]`).first().boundingBox(); return [bb.x + bb.width / 2, bb.y + bb.height / 2]; };
     await pg.mouse.click(...await at('E5')); const t1 = await pg.locator('#tip').innerText();
-    await pg.click('#tip .tipOff'); const off1 = await pg.evaluate(() => [state.rows.E5.off, JSON.parse(localStorage.getItem('fc-anyang-unsold-ulsan-test')).includes('E5'), document.getElementById('tip').hidden].join());
+    await pg.click('#tip .tipOff'); const off1 = await pg.evaluate(() => [state.rows.E5.off, JSON.parse(localStorage.getItem(OFFKEY)).includes('E5'), document.getElementById('tip').hidden].join());
     await pg.mouse.click(...await at('E5')); const t2 = await pg.locator('#tip').innerText(); await pg.click('#tip .tipOff');
     const off2 = await pg.evaluate(() => !!state.rows.E5.off);
     await pg.context().close();
@@ -1465,7 +1465,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     const ctx = await b.newContext();
     await ctx.addInitScript(() => { if (!sessionStorage.getItem('once')) { sessionStorage.setItem('once', 1); localStorage.setItem('fc-anyang-unsold-seoul-test', JSON.stringify(['NC', 'ND', 'EK'])); localStorage.setItem('fc-anyang-unsold-seoul-test-seen2', JSON.stringify(['NC', 'ND', 'WC'])); } });
     const pg = await ctx.newPage(); await pg.goto(URL + '?s=seoul&test=daejeon#edit');
-    r = await pg.evaluate(() => [state.rows.NC.off, state.rows.ND.off, state.rows.EK.off, JSON.parse(localStorage.getItem('fc-anyang-unsold-seoul-test-seen2')).includes('NC'), JSON.parse(localStorage.getItem('fc-anyang-unsold-seoul-test')).includes('NC')].join());
+    r = await pg.evaluate(() => [state.rows.NC.off, state.rows.ND.off, state.rows.EK.off, JSON.parse(localStorage.getItem(OFFKEY + '-seen2')).includes('NC'), JSON.parse(localStorage.getItem(OFFKEY)).includes('NC')].join());
     await pg.reload(); r += ' / ' + await pg.evaluate(() => state.rows.NC.off);
     await ctx.close();
     check('기본 미판매에서 뺀 북측 C·D 는 기본값으로 꺼 둔 브라우저에서 켬(한 번만), 사람이 끈 EK 는 그대로', r === 'false,false,true,false,false / false', r);
@@ -1479,6 +1479,16 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     await pg.evaluate(() => { state.rows.WN.off = false; saveOff(); }); await pg.reload(); r += ' / ' + await pg.evaluate(() => state.rows.WN.off);
     await ctx.close();
     check('서울 기본 미판매 다시(unsoldRev 2): 켜 둔 WN·WX 도 미판매로 한 번, 그 뒤 사람이 켠 WN 은 그대로', r === 'true,true,true,false / false', r);
+  }
+  // 시험 페이지마다 미판매 목록 따로: 예전 구장 하나 목록(…-seoul-test)은 처음 연 시험 페이지(멜버른)로 옮기고 지움, 다른 시험 페이지(대전)는 기본값에서 시작 (11/30 사용자)
+  {
+    const ctx = await b.newContext();
+    await ctx.addInitScript(() => { if (!sessionStorage.getItem('once')) { sessionStorage.setItem('once', 1); localStorage.setItem('fc-anyang-unsold-seoul-test', JSON.stringify(['ES', 'ER', 'WN'])); localStorage.setItem('fc-anyang-unsold-seoul-test-seen2', JSON.stringify(['WN'])); } });
+    const pg = await ctx.newPage(); await pg.goto(URL + '?s=seoul&test=melbourne#edit');
+    r = await pg.evaluate(() => [state.rows.ES.off, state.rows.ER.off, localStorage.getItem('fc-anyang-unsold-seoul-test'), !!localStorage.getItem('fc-anyang-unsold-seoul-test-melbourne')].join());
+    await pg.goto(URL + '?s=seoul&test=daejeon#edit'); r += ' / ' + await pg.evaluate(() => [!!state.rows.ES.off, state.rows.WN.off, SECTIONS.filter(s => s.ours).map(s => s.id).sort().join(' ')].join());
+    await ctx.close();
+    check('시험 페이지마다 미판매 따로: 예전 목록은 멜버른으로 옮김, 대전은 기본값(ES 판매, WN 미판매), 서울 원정석 = 남측 A~F', r === 'true,true,,true / false,true,SA SB SC SD SE SF', r);
   }
   // 기본 미판매에서 뺀 서측 C~L(11/30)은 기본값으로 꺼 둔 브라우저에서 한 번 판매로
   {

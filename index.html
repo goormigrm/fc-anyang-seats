@@ -298,11 +298,11 @@ const STADIUMS = {
       : (m => m ? 'SKYPUB' + m[1] + (/테라스/.test(n) ? '테라스' : '') : null)(n.match(/^SKY\s*PUB\s*([12])/i)),
     color: 'red', venue: '서울월드컵경기장', host: 'FC서울', name: '서울', geo: { kx: 0.9, c0: -6, chamfer: true, r: [12, 172], s: 1.32 },
     layout: () => {
-      const T1 = [14, 100], T2 = [106, 172], F = [14, 48], B = [50, 100], ours = ['SC', 'SB', 'SA'], c = (p, l) => [...l].map(x => p + x);
+      const T1 = [14, 100], T2 = [106, 172], F = [14, 48], B = [50, 100], ours = ['SA', 'SB', 'SC', 'SD', 'SE', 'SF'], c = (p, l) => [...l].map(x => p + x);  // 원정석 = 남측 1층 전체 (11/30 사용자)
       // 동측 1층: 글자마다 앞쪽(티켓링크 '동측 B구역': B~G 는 신한카드 E피치석 1~14열, A·H 는 8~14열)과 뒤쪽('동측 B 구역', 15~40열) 두 칸 (11/25 사용자: 'E 피치석' 이라는 구역은 없음)
       arc(c('E', 'GFEDCB').map(x => x + '앞'), 0, 1, F); arc(c('E', 'GFEDCB'), 0, 1, B); arc(c('E', 'SRQPNMLK'), 0, 1, T2);
       arc(['NA'], 7, 7.5, T1); arc(['EH앞'], 7.5, 8, F); arc(['EH'], 7.5, 8, B); arc(['NG', 'ET'], 7, 8, T2);
-      arc(['EA앞'], 1, 1.5, F); arc(['EA'], 1, 1.5, B); arc(['SF'], 1.5, 2, T1); arc(['EJ', 'SP'], 1, 2, T2);
+      arc(['EA앞'], 1, 1.5, F); arc(['EA'], 1, 1.5, B); arc(['SF'], 1.5, 2, T1, ours); arc(['EJ', 'SP'], 1, 2, T2);
       arc(c('S', 'EDCB'), 2, 3, T1, ours); arc(c('S', 'NMLKJH'), 2, 3, T2);
       arc(['SA', 'WH'], 3, 4, T1, ours); arc(['SG', 'WX'], 3, 4, T2);
       // 서측 1층(11/26 사용자 색 좌석도, 폭은 그림에서 잰 비율). 색 = 티켓링크 등급:
@@ -742,7 +742,10 @@ if (!/^\d{4}-\d{2}-\d{2}/.test(state.date)) state.date = '';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} };
 // 사람이 누른 미판매는 따로 저장: 미판매·매진 버튼, 잔여 직접 입력으로만 바뀜. 현황판 탭이 여럿이거나 오래 열린 탭이 숫자를 받아 저장해도
 // 지워지지 않게 숫자를 받을 때마다 이 목록을 새로 읽어 지킴 (11/07: 먼저 열어 둔 탭이 0석을 매진으로 저장해 미판매가 사라진 일)
-const OFFKEY = 'fc-anyang-unsold' + (AWAY ? '-' + STADIUM : '') + (TEST ? '-test' : '');
+// 시험 페이지는 경기(원정 팀)마다 미판매 목록을 따로 (11/30 사용자: ACL 경기에서 3층을 미판매로 돌린 것이 다음 리그 시험 페이지로 넘어가지 않게).
+// 전에 구장마다 하나였던 목록(…-test)은 처음 연 시험 페이지로 한 번 옮기고 지움
+const OFFKEY = 'fc-anyang-unsold' + (AWAY ? '-' + STADIUM : '') + (TEST ? '-test-' + TESTKEY : '');
+if (TEST) try { const old = OFFKEY.replace(/-[^-]+$/, ''); if (localStorage.getItem(old) != null && localStorage.getItem(OFFKEY) == null) for (const sfx of ['', '-seen', '-seen2']) { const v = localStorage.getItem(old + sfx); if (v != null) localStorage.setItem(OFFKEY + sfx, v); localStorage.removeItem(old + sfx); } } catch {}
 // 구장마다 평소 팔지 않는 구역(STADIUMS.<구장>.unsold, 인천 N7): 처음 열 때와 새 경기에서 미판매로 시작. 사람이 끄면 그대로(다음 새 경기까지)
 // 팔지 않는 줄(STADIUMS.<구장>.block) 기본값: 막힌 좌석으로 (표의 '−N', 사람이 바꾼 값은 그대로. 새 경기마다 다시)
 // 기본값이 바뀌면 지난 기본값 그대로인 칸만 새 값으로 (blockDefaults: 이 브라우저가 마지막으로 넣은 기본값. 없으면 474f9dd 때 수원 N9 72, N10 70)
@@ -762,7 +765,7 @@ const syncOff = () => {
   try { v = JSON.parse(localStorage.getItem(OFFKEY)); seen = JSON.parse(localStorage.getItem(SEEN)); } catch {}
   // 기본 미판매(구장 unsold, 안양 홈 HOME_OFF)를 이 브라우저가 본 적이 있는지 (OFFKEY-seen). 처음 보는 기본값만 한 번 켜고, 사람이 다시 끈 칸은 그대로 둠
   const def = (AWAY ? STADIUMS[STADIUM].unsold : HOME_OFF) || [], keep = () => { try { localStorage.setItem(SEEN, JSON.stringify([...new Set([...(seen || []), ...def])])); } catch {} };
-  if (!Array.isArray(v)) { defaultOff(); keep(); return saveOff(); }  // 처음: 구장의 기본 미판매(인천 N7)와 지금 표시를 목록으로
+  if (!Array.isArray(v)) { SECTIONS.forEach(s => { state.rows[s.id].off = false; }); defaultOff(); keep(); return saveOff(); }  // 목록이 없으면 기본값만 (같은 구장 다른 시험 페이지가 남긴 칸 표시는 지움)  // 처음: 구장의 기본 미판매(인천 N7)와 지금 표시를 목록으로
   SECTIONS.forEach(s => { state.rows[s.id].off = v.includes(s.id); });
   // 본 기록이 없는 브라우저: 예전부터 있던 기본값(인천 N7 처럼 사람이 여닫는 칸)은 본 것으로 치고, 새로 넣은 기본값(newUnsold: 11/25 서울 22구역, 안양 홈 T1)만 켬
   // (11/25: 그 전에 서울 시험 페이지를 연 브라우저가 빈 목록을 기억해 서울 미판매 22구역이 빈칸으로 보임)
@@ -2255,7 +2258,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.11.30 14:55';
+const APP_VERSION = '2026.11.30 15:07';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
