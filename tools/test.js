@@ -1487,6 +1487,17 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     await ctx.close();
     check('시험 페이지마다 미판매 따로: 예전 목록은 멜버른으로 옮김, 대전은 기본값(ES 판매, WN 미판매), 서울 원정석 = 남측 A~F', r === 'true,true,,true / false,true,SA SB SC SD SE SF', r);
   }
+  // 요약 글 복사: 맨 아래에 현황판 주소. 서울 경기(화면에 '북패'로 나옴)는 안양전, 시험 페이지 모두 주소 없이 (11/30 사용자)
+  {
+    const got = [];
+    for (const q of ['?s=seoul&test=melbourne', '?s=jeonbuk&test=seoul', '?s=jeonbuk&test=gamba']) {
+      const pg = await open(b, { url: URL + q + '#edit' });
+      got.push(await pg.evaluate(async () => { let t = ''; Object.defineProperty(navigator, 'clipboard', { value: { writeText: async s => { t = s; } } });
+        document.getElementById('copy').click(); await new Promise(f => setTimeout(f, 50)); return /\n\nfile:.*\?s=jeonbuk&test=gamba$/.test(t) ? 'url' : /file:/.test(t) ? 'url?' : 'none'; }));
+      await pg.context().close();
+    }
+    check('요약 글 복사: 현황판 주소를 맨 아래 줄로, 서울 경기(서울 vs 멜버른, 전북 vs 서울)는 주소 없음', got.join() === 'none,none,url', got.join());
+  }
   // 시험 경기만의 기본 미판매(GUESTS testUnsold): 전북 vs 감바는 테이블 줄의 일반 칸(E2B 등)만 미판매, 테이블 칸은 판매. 이미 목록이 있는 브라우저에도 한 번 (11/30 사용자)
   {
     const ctx = await b.newContext();
