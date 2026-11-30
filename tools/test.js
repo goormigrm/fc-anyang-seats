@@ -567,7 +567,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
   {
     const H2 = (host, venue) => `${host} vs FC안양\n${venue} | 2026.11.29(일) 14:00\n등급 선택\n`;
     const cases = [
-      ['jeonbuk', 104, 11, H2('전북현대', '전주월드컵경기장') + 'S원정\n500 석\nS-1C구역\n120 석\nE일반2A구역\n30 석\n1A구역\n7 석', { S1C: 120, E2A: 30 }, '1A'],
+      ['jeonbuk', 116, 11, H2('전북현대', '전주월드컵경기장') + 'S원정\n500 석\nS-1C구역\n120 석\nE일반2A구역\n30 석\n1A구역\n7 석', { S1C: 120, E2A: 30 }, '1A'],
       ['incheon', 62, 7, H2('인천유나이티드', '인천축구전용경기장') + '원정석\n1142 석\nN1구역\n144 석\nE3구역\n90 석\nW5구역\n10 석', { N1: 144, E3: 90, W5: 10 }, ''],
       ['pohang', 63, 7, H2('포항스틸러스', '포항스틸야드') + '청암E1구역\n100 석\nA1구역\n50 석\n데크석\n20 석\n퍼스트클래스석\n12 석\n퍼스트클래스 구역\n12 석\n프레스티지 테이블(1인)\n7 석\n프레스티지 테이블(2인)\n26 석\nT2 테이블(1인)\n1 석\nT2 테이블(2인)\n60 석', { E1: 100, A1: 50, 데크석: 20, 퍼스트클래스석: 12, 프레스티지테이블: 33, T2: 61 }, ''],
       ['seoul', 86, 6, H2('FC서울', '서울월드컵경기장') + 'E-A구역\n80 석\nSC구역\n40 석', { EA: 80, SC: 40 }, ''],
@@ -948,20 +948,17 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     check('전북 실제 화면 흐름: 등급 아래 펼친 구역 줄(W-1G 등, 줄 나뉨)을 스크립트가 보내고, W-1K 는 A 테이블 / A 커플 칸으로 가려 넣음, 없는 구역(W-1E)은 알림, 등급 찌꺼기 없음',
       /W-1K\n90 석\nA 커플\n0 석\n✓ W-1K\n0 석/.test(sent) && r.k.ok && r.v === '36,80,50,90,0,8,40' && /현황판에 없는 구역 이름: W-1E/.test(r.st) && !/[^가-힣]K 90석|등급: .*\bK 90/.test(r.st), JSON.stringify({ sent, r }));
   }
-  // 전북 테이블 줄(11/17): W 테이블 아래 W-2B~W-2R 8개(W2F~W2M 칸 추가). E 2B 처럼 한 구역에 앞줄 테이블석과 뒷줄 일반석이 같은 이름이면 한 칸에서 'E 테이블' 아래 숫자와 'E 일반' 아래 숫자를 더함.
-  // 한쪽만 받으면 알림, 다른 쪽을 받으면 더함, 테이블만 다시 받으면 그쪽만 바뀜, 좌석 그림(블록 전체 'E2B구역 N석')이나 손으로 넣은 잔여는 블록 전체
+  // 전북 테이블 줄(11/17, 11/30 칸 나눔): W 테이블 아래 W-2B~W-2R 8개. E-2B 처럼 한 구역 이름에 앞줄 테이블석과 뒷줄 일반석이 있으면 칸이 둘:
+  // 'E 테이블' 아래 E-2B -> 'E2B 테이블', 'E 일반' 아래 E-2B -> E2B. 일반 칸만 미판매로 두면 테이블 칸은 그대로 받음 (12/02 ACL: E-2B 일반 0석 회색, 테이블 판매)
   {
     const pg = await open(b, { url: URL + '?s=jeonbuk#edit' });
-    r = await pg.evaluate(() => { const H = '전북현대 vs FC안양\n전주월드컵경기장 | 2026.12.05(토) 14:00\n등급 선택\n', st = () => document.getElementById('status').innerText, E = () => state.rows.E2B.remain, out = {};
-      fcIngest(H + 'W 테이블\n187 석\nW-2B\n8 석\nW-2D\n19 석\n✓ W-2F\n40 석\nW-2H\n14 석\nW-2K\n24 석\nW-2M\n48 석\nW-2P\n19 석\nW-2R\n15 석'); out.w = ['W2F', 'W2H', 'W2K', 'W2M', 'W2B'].map(id => state.rows[id].remain).join();
-      fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n13 석'); out.a = E() + '|' + /E2B: 테이블석과 일반석 중 테이블석만 받음/.test(st());
-      fcIngest(H + 'E 일반\n7155 석\nE-2A\n300 석\n✓ E-2B\n40 석'); out.b = E() + '|' + state.rows.E2A.remain + '|' + /테이블석만 받음/.test(st());
-      fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n10 석'); out.c = E();
-      fcIngest(H + 'E2B구역\n45 석'); out.d = E() + '|' + !!state.rows.E2B.parts;
-      fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n9 석'); const e = document.querySelector('tr[data-id=E2B] [data-k=remain]'); e.value = 60; e.dispatchEvent(new Event('input', { bubbles: true })); out.e = E() + '|' + !!state.rows.E2B.parts;
+    r = await pg.evaluate(() => { const H = '전북현대 vs FC안양\n전주월드컵경기장 | 2026.12.05(토) 14:00\n등급 선택\n', R = id => state.rows[id].remain, out = {};
+      fcIngest(H + 'W 테이블\n187 석\nW-2B\n8 석\nW-2D\n19 석\n✓ W-2F\n40 석\nW-2H\n14 석\nW-2K\n24 석\nW-2M\n48 석\nW-2P\n19 석\nW-2R\n15 석'); out.w = ['W2F', 'W2H', 'W2K', 'W2M', 'W2B테이블', 'W2R테이블', 'W2B'].map(R).join();
+      fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n13 석\nE 일반\n7155 석\nE-2A\n300 석\nE-2B\n40 석'); out.e = ['E2B테이블', 'E2B', 'E2A'].map(R).join();
+      toggleOff('E2B'); fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n12 석\nE 일반\n7155 석\nE-2B\n0 석'); out.off = ['E2B테이블', 'E2B'].map(R).join() + '|' + state.rows.E2B.off;
       return out; });
     await pg.context().close();
-    check('전북 테이블 줄: W-2F~W-2M 칸, E2B 는 E 테이블(13)과 E 일반(40)을 더해 53, 한쪽만이면 알림, 테이블만 다시 받으면 50, 좌석 그림(블록 전체)과 손으로 넣은 잔여는 그대로', r.w === '40,14,24,48,8' && r.a === '13|true' && r.b === '53|300|false' && r.c === 50 && r.d === '45|false' && r.e === '60|false', JSON.stringify(r));
+    check('전북 테이블 줄: W-2F~W-2M 칸, E 테이블 아래 E-2B 는 E2B 테이블 칸(13), E 일반 아래 E-2B 는 E2B 칸(40), E2B 를 미판매로 두면 테이블 칸만 받음', r.w === '40,14,24,48,8,15,' && r.e === '13,40,300' && r.off === '12,|true', JSON.stringify(r));
   }
   // 시험 페이지(?s=jeonbuk&test=seoul): 전북현대 vs FC서울 글자를 받고, 안양 전북 원정 현황판과 입력값, 발행 폴더(test/jeonbuk/)가 따로, 구장 버튼 숨김, 링크와 퍼가기 코드는 시험 주소.
   // 티켓링크 머리글의 '전주 월드컵경기장'(빈칸)도 받음. 안양 전북 원정 현황판은 전북 vs 서울 글자를 넘김. 보내기 스크립트는 시험 페이지가 알려 준 팀 이름('서울') 경기를 보냄
@@ -1490,6 +1487,17 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     await ctx.close();
     check('시험 페이지마다 미판매 따로: 예전 목록은 멜버른으로 옮김, 대전은 기본값(ES 판매, WN 미판매), 서울 원정석 = 남측 A~F', r === 'true,true,,true / false,true,SA SB SC SD SE SF', r);
   }
+  // 시험 경기만의 기본 미판매(GUESTS testUnsold): 전북 vs 감바는 테이블 줄의 일반 칸(E2B 등)만 미판매, 테이블 칸은 판매. 이미 목록이 있는 브라우저에도 한 번 (11/30 사용자)
+  {
+    const ctx = await b.newContext();
+    await ctx.addInitScript(() => { if (!sessionStorage.getItem('once')) { sessionStorage.setItem('once', 1); localStorage.setItem('fc-anyang-unsold-jeonbuk-test', JSON.stringify(['E2A'])); } });
+    const pg = await ctx.newPage(); await pg.goto(URL + '?s=jeonbuk&test=gamba#edit');
+    r = await pg.evaluate(() => ['E2A', 'E2B', 'W2R', 'E2B테이블', 'W2F'].map(id => !!state.rows[id].off).join());
+    await pg.evaluate(() => { state.rows.E2B.off = false; saveOff(); }); await pg.reload(); r += ' / ' + await pg.evaluate(() => !!state.rows.E2B.off);
+    await pg.goto(URL + '?s=jeonbuk#edit'); r += ' / ' + await pg.evaluate(() => !!state.rows.E2B.off);
+    await ctx.close();
+    check('전북 vs 감바 시험 페이지: 테이블 줄 일반 칸 E2B, W2R 미판매, 테이블 칸 판매, 사람이 다시 켠 칸은 그대로, 안양 전북 원정 현황판은 그대로 판매', r === 'true,true,true,false,false / false / false', r);
+  }
   // 기본 미판매에서 뺀 서측 C~L(11/30)은 기본값으로 꺼 둔 브라우저에서 한 번 판매로
   {
     const ctx = await b.newContext();
@@ -1662,14 +1670,12 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     check("울산: 머리글 '울산 문수 월드컵경기장'도 받음, 2층 테이블석 E구역 2인 + 3인 = E15 5", r === '5,false', r);
     pg = await open(b, { url: URL + '?s=jeonbuk#edit' });
     r = await pg.evaluate(H => { const o = [];
-      fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n13 석'); fcIngest(H + 'E 일반\n7155 석\n✓ E-2B\n40 석'); o.push(state.rows.E2B.remain);
-      fcIngest(H + 'E 테이블\n0 석\nE 일반\n7155 석\n✓ E-2B\n38 석'); o.push(state.rows.E2B.remain);
+      fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n13 석\nE 일반\n7155 석\n✓ E-2B\n40 석'); o.push(state.rows.E2B테이블.remain + '+' + state.rows.E2B.remain);
+      fcIngest(H + 'E 테이블\n0 석\nE 일반\n7155 석\n✓ E-2B\n38 석'); o.push(state.rows.E2B테이블.remain + '+' + state.rows.E2B.remain + '+' + state.rows.E2R테이블.remain);
       newGame(); fcIngest(H + 'E 일반\n7000 석\nE-2A\n300\n석'); o.push(state.rows.E2A.remain);
-      // 등급 일부(테이블)만 받은 칸에 스크립트가 센 블록 전체(53/80)가 와도 견주지 않고 총석을 넣음
-      newGame(); fcIngest(H + 'E 테이블\n150 석\n✓ E-2B\n13 석'); fcSeats({ remain: 53, total: 80, names: ['E-2B'], own: [] }); o.push(state.rows.E2B.max);
       return o.join(); }, AH('전북현대', '전주월드컵경기장'));
     await pg.context().close();
-    check("전북 E2B: 매진되어 접힌 'E 테이블 0 석'은 테이블 몫을 0 으로(53 -> 38), 'E-2A\\n300\\n석', 등급 일부만 받은 칸도 스크립트 칸 수로 총석", r === '53,38,300,80', r);
+    check("전북 E2B: 매진되어 접힌 'E 테이블 0 석'은 E 테이블 칸들을 0 으로(13 -> 0, E2R 테이블도 0), 'E-2A\\n300\\n석'", r === '13+40,0+38+0,300', r);
     pg = await open(b);
     r = await pg.evaluate(H => { const o = [];
       newGame(); fcIngest(H + 'R5구역\n100 석\n휠체어석\n12 석\nR5구역\n2 석'); o.push(state.rows.R5.remain);
