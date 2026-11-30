@@ -454,7 +454,7 @@ const STADIUM = STADIUMS[new URLSearchParams(location.search).get('s')] ? new UR
 // 입력값(이 브라우저), 발행 데이터(data 브랜치 test/<구장>/)가 안양 현황판과 따로이고, 기본 주소의 최근 구장 따라가기, 경기별 기록, 링크 미리보기(og)에 들어가지 않음. 구장 총석(max.json)은 실제 구장 것을 같이 씀
 // 시험 페이지의 원정 팀: 원정 구장 팀(STADIUMS) 또는 구장이 없는 팀(GUESTS: 11/17 수원삼성 vs 경남FC 시험 ?s=suwon&test=gyeongnam)
 // comp: K리그1 이 아닌 대회(11/30 사용자: 12/02 ACL 서울 vs 멜버른, 전북 vs 감바 시험 페이지)
-const GUESTS = { gyeongnam: { host: '경남FC', name: '경남', color: 'red' }, melbourne: { host: '멜버른 빅토리 FC', name: '멜버른', color: 'blue', comp: 'ACL2' }, gamba: { host: '감바 오사카', name: '감바', color: 'blue', comp: 'ACLE' }, gwangju: { host: '광주FC', name: '광주', color: 'yellow' }, daejeon: { host: '대전하나시티즌', name: '대전', color: 'green', ours: ['SA', 'SB', 'SC', 'SD', 'SE', 'SF'] } };  // ours: 그 경기 원정석 구역 (11/25 대전전 원정석 = 남측 A~F)  // 대전: 11/28 서울 vs 대전 시험(11/25 일반 예매), 구단 색 중 초록(하나)
+const GUESTS = { gyeongnam: { host: '경남FC', name: '경남', color: 'red' }, melbourne: { host: '멜버른 빅토리 FC', name: '멜버른', color: 'blue', comp: 'ACL2', ours: ['SA', 'SB', 'SC', 'SD', 'SE', 'SF'] }, gamba: { host: '감바 오사카', name: '감바', color: 'blue', comp: 'ACLE' }, gwangju: { host: '광주FC', name: '광주', color: 'yellow' }, daejeon: { host: '대전하나시티즌', name: '대전', color: 'green', ours: ['SA', 'SB', 'SC', 'SD', 'SE', 'SF'] } };  // ours: 그 경기 원정석 구역 (11/25 대전전 원정석 = 남측 A~F)  // 대전: 11/28 서울 vs 대전 시험(11/25 일반 예매), 구단 색 중 초록(하나)
 const TESTKEY = AWAY && (STADIUMS[new URLSearchParams(location.search).get('test')] || GUESTS[new URLSearchParams(location.search).get('test')]) ? new URLSearchParams(location.search).get('test') : '', TG = TESTKEY && (STADIUMS[TESTKEY] || GUESTS[TESTKEY]), TEST = TG && TG.host;
 const VENUE = AWAY ? STADIUMS[STADIUM].venue : '안양종합운동장', HOST = AWAY ? STADIUMS[STADIUM].host : 'FC안양', DATA = (TEST ? 'test/' : '') + (AWAY ? STADIUM + '/' : ''), MAXDATA = AWAY ? STADIUM + '/' : '';
 // 보내기 스크립트가 보내는 경기장 이름은 마지막 낱말뿐일 수 있음('울산 문수 월드컵경기장' -> '월드컵경기장', 11/27 램프 '다른 구장 예매 화면'): 빈칸을 빼고 서로 포함하면 같은 구장
@@ -2255,7 +2255,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.11.30 14:42';
+const APP_VERSION = '2026.11.30 14:55';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
