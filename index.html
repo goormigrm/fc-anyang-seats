@@ -323,9 +323,10 @@ const STADIUMS = {
       // 스카이펍·라운지(11/30 사용자: 서울전 공식 관중과 차이가 커서 추가). 경기장 그림에 자리가 없어 오른쪽 여백에 네모 칸. 티켓링크 등급:
       // SKYPUB(테이블석) 아래 SKY PUB1, SKY PUB2 / SKYPUB(테라스석) 아래 SKY PUB1 테라스A·B, SKY PUB2 테라스A·B / 스카이라운지(테라스석), (실내테이블석(입석)) 아래 S11, S13, S15 (route 로 칸을 정함)
       // 스카이룸: 방마다 등급 '스카이룸 (S3)' 처럼 나오고 한 방 12석(사용자: 적게 골라도 12석 값). 총석 = 12 × 목록에 나온 방 수 (perPart)
+      // 패밀리 라운지(11/30 사용자 좌석도: 동측 J 와 남측 P 사이 2층 모서리, 테이블 10개 35석, 티켓링크 등급과 구역 이름 모두 '패밀리 라운지') = 오른쪽 위
       // 자리(11/30 사용자 좌석도): 스카이펍1 = 동·북 모서리(왼쪽 위), 스카이펍2 = 남·서 모서리(오른쪽 아래), 라운지 S11·S13·S15 와 스카이룸(남측 S2~S19, 동측 E2~E24) = 1층과 2층 사이
       [['SKYPUB1', 'SKY PUB1', 15, 40], ['SKYPUB1테라스', 'PUB1 테라스', 15, 96], ['스카이라운지테라스', '라운지 테라스', 1040, 300], ['스카이라운지실내', '라운지 실내', 1040, 356],
-        ['스카이룸', '스카이룸', 1040, 412], ['SKYPUB2', 'SKY PUB2', 1040, 640], ['SKYPUB2테라스', 'PUB2 테라스', 1040, 696]]
+        ['스카이룸', '스카이룸', 1040, 412], ['SKYPUB2', 'SKY PUB2', 1040, 640], ['SKYPUB2테라스', 'PUB2 테라스', 1040, 696], ['패밀리라운지', '패밀리 라운지', 1040, 130]]
         .forEach(([id, name, x, y]) => SECTIONS.push({ id, name, rect: [x, y, 165, 50] }));
       SECTIONS.forEach(x => { const m = x.id.match(/^([EW][A-H])앞$/); if (m) x.name = m[1] + ' 앞'; if (x.id === 'WK' || x.id === 'WL') x.name = 'VIP ' + x.id[1]; });  // 서측 K·L = VIP 테이블석 (11/26 사용자: 그림에서 VIP 가 어디인지 모름)
       // 여러 등급이 같은 칸으로 오면 등급마다 더함: 동측 앞쪽 B~G 는 신한카드 E피치석과 E석('동측 B구역' 0석), 서측 D·E 는 W피치석과 W센터석,
@@ -2261,7 +2262,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.11.30 15:35';
+const APP_VERSION = '2026.11.30 15:43';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
