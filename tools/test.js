@@ -25,7 +25,7 @@ const cached = async r => {
 };
 
 // 발행 데이터(raw, API)는 기본으로 404, data 를 주면 그 내용으로 응답
-async function open(browser, { url = URL + '#edit', data = {}, device, live } = {}) {
+async function open(browser, { url = URL + '#edit', data = {}, device, live, now } = {}) {  // now: 페이지 시계 고정 (날짜가 지나면 '끝난 경기'가 되는 추이 시험, 11/30)
   const ctx = await browser.newContext({ ...(device ? devices[device] : { viewport: { width: 1280, height: 900 } }), timezoneId: 'Asia/Seoul' });
   await ctx.route(live ? /raw\.githubusercontent\.com/ : /raw\.githubusercontent\.com|api\.github\.com/, r => {  // live: 발행 시험은 실제 API
     const name = Object.keys(data).find(n => r.request().url().includes(n));
@@ -36,6 +36,7 @@ async function open(browser, { url = URL + '#edit', data = {}, device, live } = 
   page.errors = [];
   page.on('pageerror', e => page.errors.push(e.message));
   page.on('console', m => { if (m.type() === 'error' && !/404/.test(m.text())) page.errors.push(m.text()); if (/Assertion failed/.test(m.text())) page.errors.push(m.text()); });
+  if (now) await page.clock.setFixedTime(new Date(now));
   await page.goto(url);
   return page;
 }
@@ -569,7 +570,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
       ['jeonbuk', 104, 11, H2('전북현대', '전주월드컵경기장') + 'S원정\n500 석\nS-1C구역\n120 석\nE일반2A구역\n30 석\n1A구역\n7 석', { S1C: 120, E2A: 30 }, '1A'],
       ['incheon', 62, 7, H2('인천유나이티드', '인천축구전용경기장') + '원정석\n1142 석\nN1구역\n144 석\nE3구역\n90 석\nW5구역\n10 석', { N1: 144, E3: 90, W5: 10 }, ''],
       ['pohang', 63, 7, H2('포항스틸러스', '포항스틸야드') + '청암E1구역\n100 석\nA1구역\n50 석\n데크석\n20 석\n퍼스트클래스석\n12 석\n퍼스트클래스 구역\n12 석\n프레스티지 테이블(1인)\n7 석\n프레스티지 테이블(2인)\n26 석\nT2 테이블(1인)\n1 석\nT2 테이블(2인)\n60 석', { E1: 100, A1: 50, 데크석: 20, 퍼스트클래스석: 12, 프레스티지테이블: 33, T2: 61 }, ''],
-      ['seoul', 79, 3, H2('FC서울', '서울월드컵경기장') + 'E-A구역\n80 석\nSC구역\n40 석', { EA: 80, SC: 40 }, ''],
+      ['seoul', 86, 3, H2('FC서울', '서울월드컵경기장') + 'E-A구역\n80 석\nSC구역\n40 석', { EA: 80, SC: 40 }, ''],
       ['ulsan', 117, 11, H2('울산HD', '울산문수축구경기장') + 'N1구역\n120 석\nE13구역\n50 석\n프리미엄 테이블석\n10 석', { N1: 120, E13: 50, 프리미엄석: 10 }, ''],
       ['suwon', 62, 3, H2('수원삼성', '수원월드컵경기장') + 'S3구역\n20 석\nE5구역\n40 석', { S3: 20, E5: 40 }, ''],
       ['suwonfc', 38, 13, H2('수원FC', '수원종합운동장') + 'S7구역\n30 석\nVIP석\n5 석', { S7: 30, VIP석: 5 }, ''],
@@ -824,7 +825,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
       await pg.context().close();
       check(`구역 글자가 칸 안에 (${sid}: 칸 ${r.n}개 중 가로 글자 ${r.flat}개)`, r.flat > 10 && !r.bad.length, JSON.stringify(r));
     }
-    pg = await open(b);
+    pg = await open(b, { now: '2026-11-26T14:30:00+09:00' });
     await pg.waitForTimeout(300);
     r = await pg.evaluate(() => {
       newGame(); Object.assign(state, { opp: '제주SK', date: '2026-11-28T14:00', at: '2026-11-26T14:00' }); state.rows.R10.remain = 26; state.rows.원정석.remain = 1000; state.rows.원정석.max = 1235;  /* 원정석 총석을 정해 둠 (평소 값 11/25 1235 -> 1500) */
@@ -837,7 +838,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     check('추이 그래프 가로축: 날짜와 시각 두 줄, 점 6개 + 예상이어도 옆 글자와 겹치지 않음', r.n === 7 && !r.overlap && r.txt, JSON.stringify(r));
     // (11/25 총석을 구역 총석 합으로 바꿔 이 상황의 홈 예매가 10,281 -> 9,257: 기록 자료도 1,024석 낮춰 늘어나는 모양을 그대로 둠)
     // 예상 점선은 줄어든 구간을 늘이지 않음(11/18 인천 vs 울산 원정석 −52석 -> 예상 −268석): 원정석 300 -> 280 -> 235 는 예상 없음, 홈석은 늘어서 예상
-    pg = await open(b); await pg.waitForTimeout(300);
+    pg = await open(b, { now: '2026-11-26T14:30:00+09:00' }); await pg.waitForTimeout(300);
     r = await pg.evaluate(() => {
       newGame(); Object.assign(state, { opp: '제주SK', date: '2026-11-28T14:00', at: '2026-11-26T14:00' }); state.rows.R10.remain = 26; state.rows.원정석.remain = 1000; state.rows.원정석.max = 1235;  /* 원정석 총석을 정해 둠 (평소 값 11/25 1235 -> 1500) */
       history = ['2026-11-24T09:30', '2026-11-26T09:00'].map((at, i) => ({ at: at + ':00+09:00', opponent: '제주SK', kickoff: '2026-11-28T14:00:00+09:00', booked: 9476, cap: 11542, awayBooked: 300 - i * 20, awayCap: 1235, unknown: 0 })); render();
@@ -1445,6 +1446,20 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     const st = document.getElementById('status').innerText; return [/VIP K에 잔여 5석/, /VIP L에 잔여 10석/, /WJ에 잔여 132석/, /WD에 잔여 1석/, /WE에 잔여 2석/, /W센터에 잔여 64석/].map(x => x.test(st)).join() + ',' + state.rows.WM.remain + ',' + state.rows.WF.remain; });
   await p.context().close();
   check('서울 서측 색으로 읽기: K 5(VIP 2인 1 + 법인 2인 4), L 10, J 132(테라 라이트 32 + W석 100), D 1, E 2(W피치석), W센터 64(ㅗ 칸: D 10 + E 20 + K 30 + L 4), M 22(테라 테이블 16 + W석 6), F 5', r === 'true,true,true,true,true,true,22,5', r);
+  // 서울 스카이펍·라운지 (11/30 사용자): 등급과 구역 줄로 칸을 정함, 라운지 테라스석과 실내 테이블석 아래 같은 이름 S11 은 등급으로 나눔
+  p = await open(b, { url: URL + '?s=seoul&test=daejeon#edit' });
+  r = await p.evaluate(() => { fcIngest(['FC서울 vs 대전하나시티즌', '서울월드컵경기장 | 2026.11.28(토) 14:00', '등급 선택', 'SKYPUB(테이블석)', '3 석', 'SKY PUB1', '2 석', 'SKY PUB2', '1 석',
+    'SKYPUB(테라스석)', '5 석', 'SKY PUB1 테라스A', '1 석', 'SKY PUB1 테라스B', '2 석', 'SKY PUB2 테라스B', '2 석', '스카이라운지(테라스석)', '19 석', 'S11', '19 석', 'S13', '0 석',
+    '스카이라운지(실내테이블석(입석))', '12 석', 'S11', '12 석', 'S15', '0 석'].join('\n'));
+    return ['SKYPUB1', 'SKYPUB2', 'SKYPUB1테라스', 'SKYPUB2테라스', '스카이라운지테라스', '스카이라운지실내'].map(id => state.rows[id].remain).join(); });
+  await p.context().close();
+  check('서울 스카이펍·라운지: PUB1 2, PUB2 1, PUB1 테라스 A+B 3, PUB2 테라스 2, 라운지 테라스 19, 라운지 실내 12', r === '2,1,3,2,19,12', r);
+  // 서울 스카이룸: 방마다 '스카이룸 (S3) 12 석' 등급, 아래 'S3 12 석' 줄은 같은 방, 총석 = 12 × 방 수 (11/30 사용자)
+  p = await open(b, { url: URL + '?s=seoul&test=daejeon#edit' });
+  r = await p.evaluate(() => { fcIngest(['FC서울 vs 대전하나시티즌', '서울월드컵경기장 | 2026.11.28(토) 14:00', '등급 선택', '스카이룸 (S2)', '0 석', 'S2', '0 석', '스카이룸 (S3)', '12 석', '스카이룸 (S4)', '12 석', '스카이룸 (E9)', '0 석'].join('\n'));
+    return [state.rows.스카이룸.remain, state.rows.스카이룸.max].join(); });
+  await p.context().close();
+  check('서울 스카이룸: 방 4개 중 2개 남음 -> 잔여 24, 총석 48', r === '24,48', r);
   // 기본 미판매에서 뺀 칸(NC)은 기본값으로 꺼 둔 브라우저(본 기록에 NC)에서 한 번 켬, 사람이 끈 다른 칸(EK)은 그대로
   {
     const ctx = await b.newContext();
@@ -1654,7 +1669,7 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     await pg.context().close();
     check('놀티켓 구역 범위 등급(원정석(S4~6))은 범위 묶음 하나만 (빈 묶음이 하나 더 생기지 않음)', !/"free":true/.test(r) && /S4/.test(r), r);
     // --- 그리기, 요약 ---
-    pg = await open(b);
+    pg = await open(b, { now: '2026-11-25T12:00:00+09:00' });
     r = await pg.evaluate(() => { const o = {}, txt = id => document.getElementById(id).textContent, T = () => [...document.querySelectorAll('#trend text')].map(t => t.textContent);
       newGame(); Object.assign(state, { opp: '제주SK', date: '2026-11-30T14:00', at: '2026-11-25T12:00' }); state.rows.R1.remain = 100; render();
       o.home = /정보 없는 구역 \d+개는 예매로 셈/.test(txt('board')) && /는 예매로 셈/.test(summaryText());

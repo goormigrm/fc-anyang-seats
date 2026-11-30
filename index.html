@@ -292,6 +292,9 @@ const STADIUMS = {
     // (동측 앞 D·E, 뒤 A·B·D·E·H, 북측 1층 E·F, 서측 B 앞·뒤, C·D·E)은 그때 찬 만큼만 총석으로 (사용자: 빗금 없이 총석을 적게).
     // 서측 C·D·E 는 티켓링크에 처음부터 0석이라 미판매. unsoldRev: 기본 미판매를 이미 연 브라우저에도 한 번 다시
     unsoldRev: 2,
+    perPart: { 스카이룸: 12 },
+    route: (g, n) => /스카이룸/.test(n) || /스카이룸/.test(g) && /^[ESNW]\d{1,2}$/.test(n.replace(/\s/g, '')) ? '스카이룸' : /스카이\s*라운지/.test(g) && /^S1[135]$/.test(n.replace(/\s/g, '')) ? (/실내/.test(g) ? '스카이라운지실내' : '스카이라운지테라스')
+      : (m => m ? 'SKYPUB' + m[1] + (/테라스/.test(n) ? '테라스' : '') : null)(n.match(/^SKY\s*PUB\s*([12])/i)),
     color: 'red', venue: '서울월드컵경기장', host: 'FC서울', name: '서울', geo: { kx: 0.9, c0: -6, chamfer: true, r: [12, 172], s: 1.32 },
     layout: () => {
       const T1 = [14, 100], T2 = [106, 172], F = [14, 48], B = [50, 100], ours = ['SC', 'SB', 'SA'], c = (p, l) => [...l].map(x => p + x);
@@ -312,10 +315,15 @@ const STADIUMS = {
       arc(c('W', 'WVUTSRQP'), 4, 5, T2);
       arc(['WA', 'NF'], 5, 6, T1); arc(['WN', 'NP'], 5, 6, T2);
       arc(c('N', 'EDCB'), 6, 7, T1); arc(c('N', 'NMLKJH'), 6, 7, T2);
+      // 스카이펍·라운지(11/30 사용자: 서울전 공식 관중과 차이가 커서 추가). 경기장 그림에 자리가 없어 오른쪽 여백에 네모 칸. 티켓링크 등급:
+      // SKYPUB(테이블석) 아래 SKY PUB1, SKY PUB2 / SKYPUB(테라스석) 아래 SKY PUB1 테라스A·B, SKY PUB2 테라스A·B / 스카이라운지(테라스석), (실내테이블석(입석)) 아래 S11, S13, S15 (route 로 칸을 정함)
+      // 스카이룸: 방마다 등급 '스카이룸 (S3)' 처럼 나오고 한 방 12석(사용자: 적게 골라도 12석 값). 총석 = 12 × 목록에 나온 방 수 (perPart)
+      [['SKYPUB1', 'SKY PUB1'], ['SKYPUB1테라스', 'PUB1 테라스'], ['SKYPUB2', 'SKY PUB2'], ['SKYPUB2테라스', 'PUB2 테라스'], ['스카이라운지테라스', '라운지 테라스'], ['스카이라운지실내', '라운지 실내'], ['스카이룸', '스카이룸']]
+        .forEach(([id, name], i) => SECTIONS.push({ id, name, rect: [1090, 330 + i * 62, 160, 54] }));
       SECTIONS.forEach(x => { const m = x.id.match(/^([EW][A-H])앞$/); if (m) x.name = m[1] + ' 앞'; if (x.id === 'WK' || x.id === 'WL') x.name = 'VIP ' + x.id[1]; });  // 서측 K·L = VIP 테이블석 (11/26 사용자: 그림에서 VIP 가 어디인지 모름)
       // 여러 등급이 같은 칸으로 오면 등급마다 더함: 동측 앞쪽 B~G 는 신한카드 E피치석과 E석('동측 B구역' 0석), 서측 D·E 는 W피치석과 W센터석,
       // K·L 은 VIP 테이블석 2인, 1인, 법인 2인, 법인 1인과 W센터석, J 는 테라 라이트 테이블석과 W석, M 은 테라 테이블석과 W석 (11/25 사용자 목록)
-      SECTIONS.forEach(x => { if (/^E[A-H]앞$/.test(x.id) || ['WJ', 'WK', 'WL', 'WM'].includes(x.id)) x.mix = []; });
+      SECTIONS.forEach(x => { if (/^E[A-H]앞$/.test(x.id) || ['WJ', 'WK', 'WL', 'WM', 'SKYPUB1', 'SKYPUB2'].includes(x.id)) x.mix = []; if (/테라스$/.test(x.id) && /^SKYPUB/.test(x.id)) x.mix = ['테라스A', '테라스B']; if (/^스카이라운지/.test(x.id)) x.mix = ['S11', 'S13', 'S15']; if (x.id === '스카이룸') x.mix = []; });
     } },
   // 울산문수축구경기장 (울산 좌석도, 3층): 안쪽 밤겔 피크닉존·E1~E9·게이밍 체어존·S1~S8·W1~W8(가운데 프리미엄 테이블)·N1~N8,
   // 가운데 E11~E24·S11~S20·W11~W16(2층 테이블)·N11~N20, 바깥 E31~E40·S31~S34·W31~W38(3층 테이블)·N31~N36. 원정석 = N1~N4, N11~N15, N31~N32
@@ -595,6 +603,7 @@ function parseText(text) {
       const one = L[i].match(/^(.*?[^\d\s])\s*(\d+)\s*석\s*$/) || !/구\s*역/.test(L[i]) && L[i].match(/^(.*석\)?)\s+(\d+)4\s*$/), two = !one && L[i + 1]?.match(/^\s*(\d+)\s*석\s*$/);
       const n = (one ? one[1] : two ? L[i] : '').replace(/^[^0-9A-Za-z가-힣]+/, '').trim(), v = one ? +one[2] : two ? +two[1] : 0;
       let z = n && zoneId(n);
+      { const rz = AWAY && n && STADIUMS[STADIUM].route?.(g, n); if (rz && state.rows[rz]) z = rz; }  // 서울 스카이펍·라운지: 등급과 구역 줄로 칸을 정함
       if (z && AWAY && STADIUMS[STADIUM].dirs && /피치/.test(g) && /구\s*역/.test(n) && state.rows[z + '앞']) z += '앞';  // 서울 W피치석 아래 '서측 B구역' = 앞줄 칸 (W석 아래 같은 이름은 뒷줄)
       if (z && AWAY && state.rows.W센터 && /센터석/.test(g) && /구\s*역/.test(n)) { (mix.W센터 ||= {})[z] = v; if (two) i++; continue; }  // 서울 W센터석 아래 서측 D, E, K, L = ㅗ 모양 W센터 칸 (구역마다 더함)
       const x = z && SECTIONS.find(s => s.id === z);
@@ -1198,7 +1207,8 @@ function apply({ found, mix = {}, totals, filled = [], unknown = [], grades = []
   if (editing) syncOff();
   const all = Object.keys(found).filter(id => state.rows[id]), kept = all.filter(id => state.rows[id].off), ids = all.filter(id => !state.rows[id].off);
   ids.forEach(id => { const r = state.rows[id];
-    if (mix[id]) { r.parts = { ...r.parts, ...mix[id] }; r.remain = Object.values(r.parts).reduce((a, b) => a + b, 0); }
+    if (mix[id]) { r.parts = { ...r.parts, ...mix[id] }; r.remain = Object.values(r.parts).reduce((a, b) => a + b, 0);
+      const per = AWAY && STADIUMS[STADIUM].perPart?.[id]; if (per && !r.fixed) r.max = per * Object.keys(r.parts).length; }  // 서울 스카이룸: 방 수 × 12
     else { r.remain = found[id]; delete r.parts; } });  // 블록 전체 숫자(좌석 그림, '구역' 줄)면 나눠 둔 것은 지움
   const half = ids.filter(id => mixMiss(id).length && SECTIONS.find(s => s.id === id).mix === true), halfA = ids.filter(id => mixMiss(id).length && !half.includes(id));
   // 놀티켓 등급 묶음(원정 구장의 totals 는 모두 묶음): 묶음 잔여를 기억해 구역 잔여를 모르는 칸을 묶음으로 셈
@@ -2241,7 +2251,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.11.29 17:35';
+const APP_VERSION = '2026.11.30 14:26';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
