@@ -1487,6 +1487,17 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     await ctx.close();
     check('시험 페이지마다 미판매 따로: 예전 목록은 멜버른으로 옮김, 대전은 기본값(ES 판매, WN 미판매), 서울 원정석 = 남측 A~F', r === 'true,true,,true / false,true,SA SB SC SD SE SF', r);
   }
+  // 시험 페이지는 구장마다 발행 폴더가 하나: 다른 원정 팀 경기(전북 vs 감바)의 발행본은 새 시험 페이지(전북 vs 인천)의 입력, 보기 화면에 불러오지 않음 (12/03)
+  {
+    const pub = { updatedAt: '2026-12-02T18:14:00+09:00', match: { opponent: '전북현대', kickoff: '2026-12-02T19:00:00+09:00', home: '전북현대', away: '감바 오사카', test: true },
+      sections: [{ id: 'E2A', remain: null, max: 167, unsold: true }, { id: 'E1A', remain: 100, max: 314 }] };
+    const got = [];
+    for (const q of ['?s=jeonbuk&test=incheon#edit', '?s=jeonbuk&test=incheon', '?s=jeonbuk&test=gamba#edit']) {
+      const pg = await open(b, { url: URL + q, data: { 'test/jeonbuk/latest.json': pub } }); await pg.waitForTimeout(400);
+      got.push(await pg.evaluate(() => [!!state.rows.E2A.off, state.rows.E1A.remain].join())); await pg.context().close();
+    }
+    check('시험 페이지: 전북 vs 감바 발행본은 전북 vs 인천 입력, 보기 화면에 안 불러옴, 감바 페이지는 불러옴', got.join(' / ') === 'false, / false, / true,100', got.join(' / '));
+  }
   // 요약 글 복사: 맨 아래에 현황판 주소. 서울 경기(화면에 '북패'로 나옴)는 안양전, 시험 페이지 모두 주소 없이 (11/30 사용자)
   {
     const got = [];

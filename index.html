@@ -2263,7 +2263,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.11.30 16:15';
+const APP_VERSION = '2026.12.03 09:37';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
@@ -2396,6 +2396,8 @@ async function loadPublished() {
     if (r.status === 404) { if (!editing) { blank(); render(); } note('아직 발행된 집계가 없습니다.'); return false; }  // 입력 화면의 숫자는 비우지 않음
     if (!r.ok) throw new Error(r.status);
     const d = await r.json(), num = v => Number.isInteger(v) && v >= 0 ? v : null, local = v => typeof v === 'string' ? v.slice(0, 16) : '';
+    // 시험 페이지는 구장마다 발행 폴더가 하나(test/<구장>/): 다른 원정 팀 경기의 발행본(전북 vs 감바)은 이 경기(전북 vs 인천)로 불러오지 않음 (12/03: 새 페이지에 ACL 미판매 56구역이 켜짐)
+    if (TEST && d.match?.away && d.match.away !== TEST) { if (!editing) { blank(); render(); } note('이 경기는 아직 발행된 집계가 없습니다.'); return false; }
     const secs = Object.fromEntries((d.sections || []).map(x => [x.id, x]));
     SECTIONS.forEach(s => { const x = secs[s.id] || {}; delete state.rows[s.id].parts; Object.assign(state.rows[s.id], { remain: num(x.remain), max: num(x.max) ?? KNOWN_MAX[s.id] ?? null, off: x.unsold === true, block: num(x.blocked) ?? (AWAY && STADIUMS[STADIUM].block?.[s.id]) ?? 0, learned: x.maxGuess === true && num(x.max) != null }); });
     Object.assign(state, {
@@ -2440,7 +2442,7 @@ const toggleEdit = () => { try { localStorage.setItem(EDIT, editing ? '0' : '1')
 addEventListener('keydown', e => { if (!embed && !MOBILE && e.ctrlKey && e.shiftKey && e.code === 'KeyE') { e.preventDefault(); toggleEdit(); } });
 $('viewMode').onclick = toggleEdit;
 // 시험 페이지(안양 경기가 아닌 경기의 시험 집계)로 가는 링크: 보기 화면에는 없고 입력 화면 '그 밖의 기능'에만. 새 시험 페이지를 만들면 여기에 [구장, 원정 팀] 한 줄
-const TEST_PAGES = [['seoul', 'melbourne'], ['jeonbuk', 'gamba'], ['incheon', 'gangwon'], ['ulsan', 'jeonbuk'], ['pohang', 'gwangju']];  // 서울 vs 대전, 전북 vs 서울은 끝남: 같은 test/seoul, test/jeonbuk 자리를 12/02 ACL 경기가 씀  // 인천 vs 울산(11/21)은 끝남: 같은 test/incheon 자리를 강원전(11/29)이 씀
+const TEST_PAGES = [['seoul', 'melbourne'], ['jeonbuk', 'incheon'], ['incheon', 'gangwon'], ['ulsan', 'jeonbuk'], ['pohang', 'gwangju']];  // 서울 vs 대전, 전북 vs 서울은 끝남: 같은 test/seoul, test/jeonbuk 자리를 12/02 ACL 경기가 씀  // 전북 vs 감바(12/02 ACL)는 끝남: test/jeonbuk 자리를 전북 vs 인천(12/06 14:00)이 씀  // 인천 vs 울산(11/21)은 끝남: 같은 test/incheon 자리를 강원전(11/29)이 씀
 $('testPages').innerHTML = [...TEST_PAGES.map(([s, t]) => [`?s=${s}&test=${t}`, `${STADIUMS[s].host} vs ${(STADIUMS[t] || GUESTS[t]).host}`]), ['./', 'FC안양 현황판 (시험 아님)']]
   .map(([q, n]) => `<a href="${q}#edit">${esc(nick(n))}</a>`).join(' · ');
 portrait.addEventListener('change', render);
