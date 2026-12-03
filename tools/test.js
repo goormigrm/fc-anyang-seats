@@ -1498,6 +1498,14 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     }
     check('시험 페이지: 전북 vs 감바 발행본은 전북 vs 인천 입력, 보기 화면에 안 불러옴, 감바 페이지는 불러옴', got.join(' / ') === 'false, / false, / true,100', got.join(' / '));
   }
+  // 보기 화면: 현황 발행 뒤에 올린 총석 발행본(max.json)이 더 새 값이어도 사람이 고친 총석(maxFixed)은 발행본 그대로 (12/03 사용자: S2J 532 가 655 로 보임)
+  {
+    const pub = { updatedAt: '2026-12-03T09:44:00+09:00', match: { opponent: '전북현대', kickoff: '2026-12-06T14:00:00+09:00', home: '전북현대', away: '인천유나이티드', test: true },
+      sections: [{ id: 'S2J', remain: 532, max: 532, maxFixed: true }, { id: 'S2L', remain: 586, max: 605 }] };
+    const pg = await open(b, { url: URL + '?s=jeonbuk&test=incheon', data: { 'test/jeonbuk/latest.json': pub, 'jeonbuk/max.json': { updatedAt: '2026-12-03T10:00:00+09:00', max: { S2J: 655, S2L: 587 } } } });
+    await pg.waitForTimeout(400); r = await pg.evaluate(() => [state.rows.S2J.max, state.rows.S2L.max].join()); await pg.context().close();
+    check('보기 화면: 더 새 총석 발행본은 S2L 을 587 로, 사람이 고친 S2J 532 는 그대로', r === '532,587', r);
+  }
   // 요약 글 복사: 맨 아래에 현황판 주소. 서울 경기(화면에 '북패'로 나옴)는 안양전, 시험 페이지 모두 주소 없이 (11/30 사용자)
   {
     const got = [];

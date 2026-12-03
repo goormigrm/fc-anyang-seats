@@ -1453,7 +1453,7 @@ function record() {
     soldOut: t.soldOut, unknown: t.empty, unsold: t.off,
     sections: SECTIONS.map(s => ({ id: s.id, name: nameOf(s.id), grade: GRADES.find(g => g.ids.includes(s.id))?.name ?? null,  // 원정 구장은 등급표가 없음
       remain: state.rows[s.id].remain, ...(t.est[s.id] != null && { remainGuess: Math.round(t.est[s.id]) }), max: state.rows[s.id].max, ...(state.rows[s.id].block && { blocked: state.rows[s.id].block }),  // blocked: 이번 경기 총석에서 뺀 막힌 좌석
-      ...(state.rows[s.id].learned && { maxGuess: true }), ...(state.rows[s.id].off && { unsold: true }), sold: state.base ? sold(s.id) : null })),
+      ...(state.rows[s.id].learned && { maxGuess: true }), ...(state.rows[s.id].fixed && { maxFixed: true }),  // maxFixed: 사람이 고친 총석 (총석 발행본이 덮지 않음) ...(state.rows[s.id].off && { unsold: true }), sold: state.base ? sold(s.id) : null })),
     summary: summaryText(),
     images: { board: RAW + DATA + 'latest.png', story: RAW + DATA + 'latest-story.png' }, history: RAW + DATA + 'history.json',
   };
@@ -2263,7 +2263,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.12.03 09:37';
+const APP_VERSION = '2026.12.03 09:53';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
@@ -2399,7 +2399,7 @@ async function loadPublished() {
     // 시험 페이지는 구장마다 발행 폴더가 하나(test/<구장>/): 다른 원정 팀 경기의 발행본(전북 vs 감바)은 이 경기(전북 vs 인천)로 불러오지 않음 (12/03: 새 페이지에 ACL 미판매 56구역이 켜짐)
     if (TEST && d.match?.away && d.match.away !== TEST) { if (!editing) { blank(); render(); } note('이 경기는 아직 발행된 집계가 없습니다.'); return false; }
     const secs = Object.fromEntries((d.sections || []).map(x => [x.id, x]));
-    SECTIONS.forEach(s => { const x = secs[s.id] || {}; delete state.rows[s.id].parts; Object.assign(state.rows[s.id], { remain: num(x.remain), max: num(x.max) ?? KNOWN_MAX[s.id] ?? null, off: x.unsold === true, block: num(x.blocked) ?? (AWAY && STADIUMS[STADIUM].block?.[s.id]) ?? 0, learned: x.maxGuess === true && num(x.max) != null }); });
+    SECTIONS.forEach(s => { const x = secs[s.id] || {}; delete state.rows[s.id].parts; Object.assign(state.rows[s.id], { remain: num(x.remain), max: num(x.max) ?? KNOWN_MAX[s.id] ?? null, off: x.unsold === true, block: num(x.blocked) ?? (AWAY && STADIUMS[STADIUM].block?.[s.id]) ?? 0, learned: x.maxGuess === true && num(x.max) != null, fixed: num(x.max) != null && (x.maxFixed === true || !!state.rows[s.id].fixed && state.rows[s.id].max === num(x.max)) }); });  // 이 브라우저에서 고친 같은 총석도 (maxFixed 이전 발행본)
     Object.assign(state, {
       groups: Object.fromEntries((Array.isArray(d.groups) ? d.groups : []).filter(g => typeof g?.name === 'string' && Array.isArray(g.ids)).map(g => [g.name, { ids: g.ids.filter(id => state.rows[id]), remain: num(g.remain) }])),
       opp: Object.values(TEAMS).includes(d.match?.opponent) ? d.match.opponent : '', date: local(d.match?.kickoff), at: local(d.updatedAt), pubAt: local(d.updatedAt),
@@ -2410,7 +2410,8 @@ async function loadPublished() {
         const x = secs[s.id] || {}; return [s.id, num(x.remain) != null && Number.isInteger(x.sold) ? x.remain + x.sold : null]; })) } : null,
     });
     // 보기 화면도 현황 발행 뒤에 올린 총석(max.json)이 더 새 값이면 그 총석으로 (11/26 사용자: 입력 화면은 WM 98%, 보기 화면은 발행본의 옛 총석 6석이라 0%)
-    if (!editing && maxPub && String(maxPub.updatedAt) > String(d.updatedAt)) for (const [id, v] of Object.entries(maxPub.max)) if (state.rows[id]) state.rows[id].max = v;
+    // 사람이 현황 집계에서 고친 총석(maxFixed)은 그대로 (12/03 사용자: S2J 를 532 로 고쳐 발행했는데 보기 화면은 총석 발행본의 655)
+    if (!editing && maxPub && String(maxPub.updatedAt) > String(d.updatedAt)) for (const [id, v] of Object.entries(maxPub.max)) if (state.rows[id] && !state.rows[id].fixed) state.rows[id].max = v;
     render(); showAgo();
     return true;
   } catch { note('새 현황을 받지 못했습니다. 잠시 뒤 다시 받습니다.'); return false; }
