@@ -214,7 +214,9 @@ const STADIUMS = {
   // 티켓링크 구역 표기는 'W-1K'(하이픈, '구역' 글자 없음). 테이블, 커플 등급(W 테이블, E 테이블, 코너 테이블, A/H 커플)이 어느 구역 이름으로 나오는지는 아직 모름
   // S 1C~1A, 2F~2B 줄과 2E~2A 가 S원정. 모서리 네 곳은 코너테이블(가~아)
   // 원본은 테이블 줄, 2층 모서리가 비어 있음: 가운데 칸은 원본 자리 그대로 두고 양 끝 칸만 모서리 대각선 통로 앞까지 늘려 회색 빈 곳을 줄임 (스탠드 두께는 원본 비율, 지도 높이 끝까지)
-  jeonbuk: { color: 'green', venue: '전주월드컵경기장', host: '전북현대', name: '전북', geo: { kx: 0.95, c0: 5, chamfer: true, r: [12, 168], s: 1.35 },
+  // block: N, S 2층 앞쪽 2B~2M 의 맨 앞줄은 팔지 않음(12/03 사용자: 이미지 인식으로 구역마다 빼던 것을 기본값으로). 150석 구역 30, 95석 구역 18(인식 값 S2D·S2H·S2K 30, S2M 18)
+  // hatch: false = 막힌 좌석을 그림에 빗금으로 그리지 않음 (11/26 사용자: 빗금은 보기 안 좋음, 총석만 적게)
+  jeonbuk: { block: { N2B: 18, N2D: 30, N2F: 30, N2H: 30, N2K: 30, N2M: 18, S2B: 18, S2D: 30, S2F: 30, S2H: 30, S2K: 30, S2M: 18 }, hatch: false, color: 'green', venue: '전주월드컵경기장', host: '전북현대', name: '전북', geo: { kx: 0.95, c0: 5, chamfer: true, r: [12, 168], s: 1.35 },
     layout: () => {
       const T1 = [14, 66], TT = [70, 90], T2 = [93, 168], ours = ['S1C', 'S1B', 'S1A', 'S2F', 'S2D', 'S2B', 'S2G원정', 'S2E', 'S2C', 'S2A'];
       // seq: 칸 [id, 폭 배율, 빈자리 글자], id 가 null 이면 빈자리. row: 면 k 의 가운데 칸은 u k+a~k+b, 양 끝 칸은 모서리 통로(k-e, k+1+e)까지 비스듬히
@@ -862,7 +864,7 @@ const fmt = n => n.toLocaleString('ko-KR');
 
 // 이번 경기 총석 = 최대 좌석 - 막힌 좌석(사람이 확인해 뺀 것)
 const capOf = r => r.max ? Math.max(0, r.max - (r.block || 0)) : r.max;
-const blockShare = id => { const r = state.rows[id]; return r && !r.off && r.block && r.max && r.block / r.max >= 0.1 ? Math.min(1, r.block / r.max) : 0; };  // 막힌 좌석 비율 (현황판 빗금)
+const blockShare = id => { const r = state.rows[id]; return !(AWAY && STADIUMS[STADIUM].hatch === false) && r && !r.off && r.block && r.max && r.block / r.max >= 0.1 ? Math.min(1, r.block / r.max) : 0; };  // 막힌 좌석 비율 (현황판 빗금)
 // 놀티켓 등급 묶음: 자기 잔여가 없는 구역은 (묶음 잔여 - 잔여를 아는 구역 합)을 총석 비율로 나눈 추정값. { 구역: 추정 잔여(소수) }
 // 묶음 구역의 총석을 다 알 때만 (모르면 추정하지 않음). 미판매 구역은 묶음에서 뺌
 const groupEst = () => {
@@ -2263,7 +2265,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.12.03 09:54';
+const APP_VERSION = '2026.12.03 10:10';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);

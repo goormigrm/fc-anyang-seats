@@ -1506,6 +1506,14 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     await pg.waitForTimeout(400); r = await pg.evaluate(() => [state.rows.S2J.max, state.rows.S2L.max].join()); await pg.context().close();
     check('보기 화면: 더 새 총석 발행본은 S2L 을 587 로, 사람이 고친 S2J 532 는 그대로', r === '532,587', r);
   }
+  // 전북 N, S 2층 앞쪽 2B~2M 맨 앞줄 = 기본 막힌 좌석(150석 30, 95석 18), 새 경기마다 다시, 빗금 없음 (12/03 사용자)
+  {
+    const pg = await open(b, { url: URL + '?s=jeonbuk&test=incheon#edit' });
+    r = await pg.evaluate(() => { const o = [['N2B', 'N2H', 'S2F', 'S2M'].map(id => state.rows[id].block).join()];
+      state.rows.S2H.block = 29; newGame(); o.push(state.rows.N2H.block + ',' + state.rows.S2H.block); state.rows.N2H.max = 150; o.push(blockShare('N2H')); return o.join(' / '); });
+    await pg.context().close();
+    check('전북 N, S 2층 앞쪽 맨 앞줄: 기본 막힌 좌석 18, 30, 30, 18, 새 경기에서 다시 30, 빗금 없음', r === '18,30,30,18 / 30,30 / 0', r);
+  }
   // 요약 글 복사: 맨 아래에 현황판 주소. 서울 경기(화면에 '북패'로 나옴)는 안양전, 시험 페이지 모두 주소 없이 (11/30 사용자)
   {
     const got = [];
