@@ -210,9 +210,9 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
   await p.click('#fHome'); const rh = await rowsTxt(), hash = await p.evaluate(() => location.hash);
   await p.click('#fAll'); const ra = await rowsTxt();
   const go = await p.evaluate(() => (a => a && getComputedStyle(a).marginLeft !== '0px' && a.getAttribute('href'))(document.querySelector('header .go')));
-  // 그래프는 안양 팬 기준(12/05 사용자): 원정은 원정석 예매 423, 원정 관중 290 (김천 전체 1,530 / 1,125 아님), 홈은 원정 관중이 없으면 전체 관중
+  // 그래프(12/05 사용자): 원정은 안양 원정석 예매 423, 원정 관중 290 (김천 전체 1,530 / 1,125 아님), 홈은 표와 같은 전체 예매, 공식 관중
   const fanTxt = await p.evaluate(() => [...document.querySelectorAll('#chart .g')].map(g => g.innerText.replace(/\s+/g, ' ')).join(' / '));
-  check('경기별 기록 그래프: 안양 팬 기준(김천 원정은 원정석 423, 원정 관중 290), 부천 홈은 4,464 (전체)', /김천상무 원정 · 11\.07\(토\) 관중 - 예매 -133 423 290/.test(fanTxt) && !/1,530/.test(fanTxt) && /부천FC1995 홈 .* 4,500 4,464 \(전체\)/.test(fanTxt), fanTxt);
+  check('경기별 기록 그래프: 김천 원정은 원정석 423, 원정 관중 290, 부천 홈은 표와 같은 4,500, 4,464', /김천상무 원정 · 11\.07\(토\) 관중 - 예매 -133 423 290/.test(fanTxt) && !/1,530/.test(fanTxt) && /부천FC1995 홈 .* 4,500 4,464( |$)/.test(fanTxt), fanTxt);
   check('경기별 기록: 홈경기만 보기(#home, 김천 원정 빠짐) / 원정 포함 보기, 오른쪽 위 현황판으로', !/김천/.test(rh) && /부천FC1995/.test(rh) && hash === '#home' && /김천상무 \(원정\)/.test(ra) && /김천상무 원정/.test(ra) && go === './', JSON.stringify({ rh, ra, hash, go }));
   // 표는 최근 경기부터, 홈 평균 관중과 평균 예매율, 예상 관중(지난 홈 3경기의 관중 합 11,500 / 예매 합 15,000 = 0.77 을 지금 예매 6,931 에 곱함)
   {
