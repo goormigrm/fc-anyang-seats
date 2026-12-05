@@ -19,7 +19,7 @@
   .lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 4px; color: var(--sub); font-size: 13px; word-break: keep-all; }
   .lg i, .bar i { display: inline-block; flex: none; }
   .lg i { width: 12px; height: 12px; margin-right: 5px; border-radius: 3px; vertical-align: -1px; }
-  .lg small { flex-basis: 100%; font-size: 12px; }
+  #chart h2 { margin: 18px 0 6px; font-size: 16px; color: var(--p8); } #chart section:first-child h2 { margin-top: 0; }
   #chart .g { padding: 10px 0; border-bottom: 1px solid #f0edf6; } #chart .g:last-child { border-bottom: 0; }
   #chart .g > p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 6px; word-break: keep-all; }
   #chart .g > p span { color: var(--sub); font-size: 13px; } #chart .g > p .d { margin-left: auto; color: var(--ink); font-weight: 700; }
@@ -42,7 +42,7 @@
 <body>
 <main>
   <header><img src="emblem.png" alt=""><div><h1>FC안양 경기별 예매 기록</h1><p>경기마다 마지막으로 발행한 집계와 공식 관중 (티켓링크 잔여석 기준)</p></div><a class="go" href="./">현황판으로</a></header>
-  <div class="box"><div class="tabs"><button id="fAll" aria-pressed="true">원정 포함 보기</button><button id="fHome" aria-pressed="false">홈경기만 보기</button></div><p class="lg"><span><i class="b1"></i>예매(마지막 집계)</span><span><i class="b2"></i>공식 관중</span><small>홈은 전체 예매와 공식 관중(아래 표와 같음), 원정은 안양 원정석 예매와 원정 관중</small></p><div id="chart"></div><p id="msg">불러오는 중…</p></div>
+  <div class="box"><div class="tabs"><button id="fAll" aria-pressed="true">원정 포함 보기</button><button id="fHome" aria-pressed="false">홈경기만 보기</button></div><div id="chart"></div><p id="msg">불러오는 중…</p></div>
   <div class="box"><p id="avg"></p><table>
     <thead><tr><th>경기</th><th>상대</th><th>예매(마지막 집계)</th><th>공식 관중</th><th>관중 - 예매</th><th>매진 구역</th><th>마지막 집계</th></tr></thead>
     <tbody id="rows"></tbody>
@@ -99,15 +99,17 @@ const road = d => !!d.match?.home && d.match.home !== 'FC안양';  // 원정 경
       + `<td>${esc(day(d.updatedAt || ''))} ${esc(String(d.updatedAt || '').slice(11, 16))}</td></tr>`;
   }).join('');
 
-  // 막대: 안양 팬 수 (12/05 사용자: FC안양 중점으로). 원정 경기의 전체 관중(포항 4,677 은 대부분 포항 팬) 대신
-  // 홈은 전체 예매와 공식 관중(표와 같은 숫자. 12/05 사용자: 원정 관중을 뺀 3,213 은 표의 3,387 과 달라 헷갈림), 원정은 원정석 예매와 원정 관중. 옛 경기부터 위에서 아래로, 최근 MAX 경기
-  const fan = d => road(d) ? { b: num(d.awayBooked), c: num(d.match?.awayAttendance) } : { b: num(d.booked), c: num(d.match?.attendance) };
-  const g = list.slice(-MAX), top = Math.max(...g.flatMap(({ d }) => [fan(d).b || 0, fan(d).c || 0]), 1);
-  const bar = (v, cls, none, tail = '') => `<div class="bar">${v == null ? '' : `<i class="${cls}" style="width:calc((100% - 5.5em) * ${(v / top).toFixed(4)})"></i>`}<span>${v == null ? none : fmt(v) + tail}</span></div>`;
-  document.getElementById('chart').innerHTML = g.map(({ d }) => { const f = fan(d), gap = f.b != null && f.c != null ? f.c - f.b : null;
-    return `<div class="g" title="${road(d) ? '원정: 안양 원정석 예매와 원정 관중' : '홈: 전체 예매와 공식 관중'}"><p><b>${esc(nick(d.match?.opponent || '-'))}</b> <span>${road(d) ? '원정' : '홈'} · ${esc(day(d.match?.kickoff || ''))}</span>`
-      + (gap == null ? '' : `<span class="d">관중 - 예매 ${gap > 0 ? '+' : ''}${fmt(gap)}</span>`) + '</p>'
-      + bar(f.b, 'b1', '집계 없음') + bar(f.c, 'b2', over(d) ? '발표 없음' : '경기 전') + '</div>'; }).join('');
+  // 막대: 홈 경기와 원정 경기를 그래프 둘로 (12/05 사용자: 한 그래프에 홈은 전체, 원정은 원정석 숫자를 섞으니 노란 막대 '공식 관중'의 뜻이 맞지 않음)
+  // 홈 = 전체 예매와 공식 관중(아래 표와 같은 숫자), 원정 = 안양 원정석 예매와 공식 원정 관중(원정 경기 전체 관중은 대부분 상대 팬이라 안 그림). 그래프마다 자기 최댓값, 옛 경기부터 위에서 아래로, 최근 MAX 경기
+  const panel = (title, l1, l2, rows, pick) => { if (!rows.length) return '';
+    const top = Math.max(...rows.flatMap(({ d }) => [pick(d).b || 0, pick(d).c || 0]), 1);
+    const bar = (v, cls, none) => `<div class="bar">${v == null ? '' : `<i class="${cls}" style="width:calc((100% - 5.5em) * ${(v / top).toFixed(4)})"></i>`}<span>${v == null ? none : fmt(v)}</span></div>`;
+    return `<section><h2>${title}</h2><p class="lg"><span><i class="b1"></i>${l1}</span><span><i class="b2"></i>${l2}</span></p>` + rows.map(({ d }) => { const f = pick(d), gap = f.b != null && f.c != null ? f.c - f.b : null;
+      return `<div class="g"><p><b>${esc(nick(d.match?.opponent || '-'))}</b> <span>${esc(day(d.match?.kickoff || ''))}</span>` + (gap == null ? '' : `<span class="d">관중 - 예매 ${gap > 0 ? '+' : ''}${fmt(gap)}</span>`) + '</p>'
+        + bar(f.b, 'b1', '집계 없음') + bar(f.c, 'b2', over(d) ? '발표 없음' : '경기 전') + '</div>'; }).join('') + '</section>'; };
+  const g = list.slice(-MAX);
+  document.getElementById('chart').innerHTML = panel('홈 경기', '예매(마지막 집계)', '공식 관중', g.filter(x => !road(x.d)), d => ({ b: num(d.booked), c: num(d.match?.attendance) }))
+    + panel('원정 경기 (안양 원정석)', '원정석 예매(마지막 집계)', '공식 원정 관중', g.filter(x => road(x.d)), d => ({ b: num(d.awayBooked), c: num(d.match?.awayAttendance) }));
   };
   document.getElementById('fAll').onclick = () => { history.replaceState(null, '', location.pathname + location.search); draw(); };
   document.getElementById('fHome').onclick = () => { history.replaceState(null, '', '#home'); draw(); };
