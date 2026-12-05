@@ -1,0 +1,550 @@
+{
+ "app": "fc-anyang-seats",
+ "version": 1,
+ "updatedAt": "2026-11-29T13:14:00+09:00",
+ "match": {
+  "opponent": "인천유나이티드",
+  "kickoff": "2026-11-29T16:30:00+09:00",
+  "venue": "인천축구전용경기장",
+  "home": "인천유나이티드",
+  "away": "강원FC",
+  "test": true,
+  "competition": "K리그1",
+  "attendance": null,
+  "awayAttendance": null
+ },
+ "capacity": 17585,
+ "available": 8406,
+ "booked": 9179,
+ "awayCapacity": 2131,
+ "awayBooked": 502,
+ "awayRemain": 1629,
+ "groups": [],
+ "sinceBase": {
+  "at": "2026-11-29T09:52:00+09:00",
+  "booked": 478
+ },
+ "soldOut": [
+  "E10",
+  "하이네켄테이블석",
+  "S3",
+  "라탄석1",
+  "라탄석2",
+  "W4",
+  "W5",
+  "V1",
+  "V2",
+  "V3"
+ ],
+ "unknown": [],
+ "unsold": [
+  "W10",
+  "N7"
+ ],
+ "sections": [
+  {
+   "id": "N8",
+   "name": "N8",
+   "grade": null,
+   "remain": 19,
+   "max": 27,
+   "sold": 2
+  },
+  {
+   "id": "E1",
+   "name": "E1",
+   "grade": null,
+   "remain": 10,
+   "max": 27,
+   "sold": 0
+  },
+  {
+   "id": "피크닉테이블석",
+   "name": "피크닉",
+   "grade": null,
+   "remain": 46,
+   "max": 80,
+   "sold": 2
+  },
+  {
+   "id": "E10",
+   "name": "E10",
+   "grade": null,
+   "remain": 0,
+   "max": 27,
+   "sold": 0
+  },
+  {
+   "id": "S1",
+   "name": "S1",
+   "grade": null,
+   "remain": 2,
+   "max": 27,
+   "sold": -2
+  },
+  {
+   "id": "하이네켄테이블석",
+   "name": "하이네켄",
+   "grade": null,
+   "remain": 0,
+   "max": 68,
+   "sold": 0
+  },
+  {
+   "id": "E2",
+   "name": "E2",
+   "grade": null,
+   "remain": 40,
+   "max": 135,
+   "sold": 12
+  },
+  {
+   "id": "E3",
+   "name": "E3",
+   "grade": null,
+   "remain": 56,
+   "max": 425,
+   "sold": 51
+  },
+  {
+   "id": "E4",
+   "name": "E4",
+   "grade": null,
+   "remain": 91,
+   "max": 445,
+   "sold": 40
+  },
+  {
+   "id": "E5",
+   "name": "E5",
+   "grade": null,
+   "remain": 68,
+   "max": 494,
+   "sold": 56
+  },
+  {
+   "id": "E6",
+   "name": "E6",
+   "grade": null,
+   "remain": 74,
+   "max": 494,
+   "sold": 17
+  },
+  {
+   "id": "E7",
+   "name": "E7",
+   "grade": null,
+   "remain": 72,
+   "max": 445,
+   "sold": 28
+  },
+  {
+   "id": "E8",
+   "name": "E8",
+   "grade": null,
+   "remain": 70,
+   "max": 425,
+   "sold": 9
+  },
+  {
+   "id": "E9",
+   "name": "E9",
+   "grade": null,
+   "remain": 1,
+   "max": 135,
+   "sold": -1
+  },
+  {
+   "id": "E11",
+   "name": "E11",
+   "grade": null,
+   "remain": 143,
+   "max": 146,
+   "sold": 0
+  },
+  {
+   "id": "E12",
+   "name": "E12",
+   "grade": null,
+   "remain": 273,
+   "max": 280,
+   "sold": -1
+  },
+  {
+   "id": "E13",
+   "name": "E13",
+   "grade": null,
+   "remain": 370,
+   "max": 377,
+   "sold": 0
+  },
+  {
+   "id": "E14",
+   "name": "E14",
+   "grade": null,
+   "remain": 347,
+   "max": 384,
+   "sold": 11
+  },
+  {
+   "id": "E15",
+   "name": "E15",
+   "grade": null,
+   "remain": 266,
+   "max": 388,
+   "sold": 10
+  },
+  {
+   "id": "E16",
+   "name": "E16",
+   "grade": null,
+   "remain": 305,
+   "max": 384,
+   "sold": 20
+  },
+  {
+   "id": "E17",
+   "name": "E17",
+   "grade": null,
+   "remain": 335,
+   "max": 376,
+   "sold": 6
+  },
+  {
+   "id": "E18",
+   "name": "E18",
+   "grade": null,
+   "remain": 263,
+   "max": 277,
+   "sold": 2
+  },
+  {
+   "id": "E19",
+   "name": "E19",
+   "grade": null,
+   "remain": 130,
+   "max": 145,
+   "sold": 5
+  },
+  {
+   "id": "S2",
+   "name": "S2",
+   "grade": null,
+   "remain": 55,
+   "max": 500,
+   "sold": 0
+  },
+  {
+   "id": "S3",
+   "name": "S3",
+   "grade": null,
+   "remain": 0,
+   "max": 425,
+   "sold": 0
+  },
+  {
+   "id": "S4",
+   "name": "S4",
+   "grade": null,
+   "remain": 1,
+   "max": 413,
+   "sold": 0
+  },
+  {
+   "id": "S5",
+   "name": "S5",
+   "grade": null,
+   "remain": 2,
+   "max": 425,
+   "sold": -2
+  },
+  {
+   "id": "S6",
+   "name": "S6",
+   "grade": null,
+   "remain": 68,
+   "max": 500,
+   "sold": 11
+  },
+  {
+   "id": "S8",
+   "name": "S8",
+   "grade": null,
+   "remain": 277,
+   "max": 376,
+   "sold": 10
+  },
+  {
+   "id": "S9",
+   "name": "S9",
+   "grade": null,
+   "remain": 257,
+   "max": 478,
+   "sold": 15
+  },
+  {
+   "id": "S10",
+   "name": "S10",
+   "grade": null,
+   "remain": 127,
+   "max": 415,
+   "sold": 6
+  },
+  {
+   "id": "S11",
+   "name": "S11",
+   "grade": null,
+   "remain": 237,
+   "max": 478,
+   "sold": 12
+  },
+  {
+   "id": "S12",
+   "name": "S12",
+   "grade": null,
+   "remain": 267,
+   "max": 372,
+   "sold": 9
+  },
+  {
+   "id": "라탄석1",
+   "name": "라탄 1",
+   "grade": null,
+   "remain": 0,
+   "max": 27,
+   "sold": 0
+  },
+  {
+   "id": "라탄석2",
+   "name": "라탄 2",
+   "grade": null,
+   "remain": 0,
+   "max": 27,
+   "sold": 0
+  },
+  {
+   "id": "W2",
+   "name": "W2",
+   "grade": null,
+   "remain": 64,
+   "max": 411,
+   "sold": 37
+  },
+  {
+   "id": "W3",
+   "name": "W3",
+   "grade": null,
+   "remain": 10,
+   "max": 456,
+   "sold": 5
+  },
+  {
+   "id": "W4",
+   "name": "W4",
+   "grade": null,
+   "remain": 0,
+   "max": 375,
+   "sold": 0
+  },
+  {
+   "id": "W5",
+   "name": "W5",
+   "grade": null,
+   "remain": 0,
+   "max": 170,
+   "sold": 0
+  },
+  {
+   "id": "V1",
+   "name": "V1",
+   "grade": null,
+   "remain": 0,
+   "max": 144,
+   "sold": 0
+  },
+  {
+   "id": "V2",
+   "name": "V2",
+   "grade": null,
+   "remain": 0,
+   "max": 116,
+   "sold": 0
+  },
+  {
+   "id": "V3",
+   "name": "V3",
+   "grade": null,
+   "remain": 0,
+   "max": 144,
+   "sold": 0
+  },
+  {
+   "id": "W6",
+   "name": "W6",
+   "grade": null,
+   "remain": 2,
+   "max": 170,
+   "sold": 4
+  },
+  {
+   "id": "W7",
+   "name": "W7",
+   "grade": null,
+   "remain": 123,
+   "max": 374,
+   "sold": 14
+  },
+  {
+   "id": "W8",
+   "name": "W8",
+   "grade": null,
+   "remain": 370,
+   "max": 456,
+   "sold": 29
+  },
+  {
+   "id": "W9",
+   "name": "W9",
+   "grade": null,
+   "remain": 394,
+   "max": 407,
+   "sold": 6
+  },
+  {
+   "id": "W10",
+   "name": "W10",
+   "grade": null,
+   "remain": null,
+   "max": 163,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W11",
+   "name": "W11",
+   "grade": null,
+   "remain": 122,
+   "max": 129,
+   "sold": 0
+  },
+  {
+   "id": "W12",
+   "name": "W12",
+   "grade": null,
+   "remain": 233,
+   "max": 242,
+   "sold": 3
+  },
+  {
+   "id": "W13",
+   "name": "W13",
+   "grade": null,
+   "remain": 301,
+   "max": 355,
+   "sold": 4
+  },
+  {
+   "id": "W14",
+   "name": "W14",
+   "grade": null,
+   "remain": 66,
+   "max": 163,
+   "sold": 10
+  },
+  {
+   "id": "W15",
+   "name": "W15",
+   "grade": null,
+   "remain": 100,
+   "max": 163,
+   "sold": 3
+  },
+  {
+   "id": "W16",
+   "name": "W16",
+   "grade": null,
+   "remain": 349,
+   "max": 353,
+   "sold": 2
+  },
+  {
+   "id": "W17",
+   "name": "W17",
+   "grade": null,
+   "remain": 247,
+   "max": 248,
+   "sold": 0
+  },
+  {
+   "id": "W18",
+   "name": "W18",
+   "grade": null,
+   "remain": 124,
+   "max": 131,
+   "sold": 0
+  },
+  {
+   "id": "N1",
+   "name": "N1",
+   "grade": null,
+   "remain": 200,
+   "max": 224,
+   "sold": 1
+  },
+  {
+   "id": "N2",
+   "name": "N2",
+   "grade": null,
+   "remain": 274,
+   "max": 355,
+   "sold": 16
+  },
+  {
+   "id": "N3",
+   "name": "N3",
+   "grade": null,
+   "remain": 222,
+   "max": 385,
+   "sold": 5
+  },
+  {
+   "id": "N4",
+   "name": "N4",
+   "grade": null,
+   "remain": 242,
+   "max": 391,
+   "sold": 5
+  },
+  {
+   "id": "N5",
+   "name": "N5",
+   "grade": null,
+   "remain": 340,
+   "max": 391,
+   "sold": 3
+  },
+  {
+   "id": "N6",
+   "name": "N6",
+   "grade": null,
+   "remain": 351,
+   "max": 385,
+   "sold": 3
+  },
+  {
+   "id": "N7",
+   "name": "N7",
+   "grade": null,
+   "remain": null,
+   "max": 354,
+   "unsold": true,
+   "sold": 0
+  }
+ ],
+ "summary": "인천유나이티드 vs 강원FC 2026.11.29(일) 16:30 예매 현황 (시험 집계) (11.29 13:14 기준)\n\n예매 9,179석 / 17,585석 (52.2%)\n원정석 예매 502석 / 2,131석 (23.6%)\n11.29 09:52 이후 +478석\n\n매진: E10, S3, V1, V2, V3, W4, W5, 라탄 1, 라탄 2, 하이네켄\n미판매: N7, W10",
+ "images": {
+  "board": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/incheon/latest.png",
+  "story": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/incheon/latest-story.png"
+ },
+ "history": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/incheon/history.json"
+}

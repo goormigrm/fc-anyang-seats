@@ -1,0 +1,1079 @@
+{
+ "app": "fc-anyang-seats",
+ "version": 1,
+ "updatedAt": "2026-12-02T18:14:00+09:00",
+ "match": {
+  "opponent": "전북현대",
+  "kickoff": "2026-12-02T19:00:00+09:00",
+  "venue": "전주월드컵경기장",
+  "home": "전북현대",
+  "away": "감바 오사카",
+  "test": true,
+  "competition": "ACLE",
+  "attendance": null,
+  "awayAttendance": null
+ },
+ "capacity": 15545,
+ "available": 10934,
+ "booked": 4611,
+ "awayCapacity": 1816,
+ "awayBooked": 369,
+ "awayRemain": 70,
+ "groups": [],
+ "sinceBase": {
+  "at": "2026-12-01T20:43:00+09:00",
+  "booked": 1190
+ },
+ "soldOut": [],
+ "unknown": [],
+ "unsold": [
+  "E2R",
+  "E2P",
+  "E2M",
+  "E2K",
+  "E2H",
+  "E2F",
+  "E2D",
+  "E2B",
+  "E2S",
+  "E2Q",
+  "E2N",
+  "E2L",
+  "E2J",
+  "E2G",
+  "E2E",
+  "E2C",
+  "E2A",
+  "S2M",
+  "S2K",
+  "S2H",
+  "S2F",
+  "S2D",
+  "S2B",
+  "S2N",
+  "S2L",
+  "S2J",
+  "S2G",
+  "S2G원정",
+  "S2E",
+  "S2C",
+  "S2A",
+  "W2R",
+  "W2P",
+  "W2D",
+  "W2B",
+  "W2S",
+  "W2Q",
+  "W2N",
+  "W2L",
+  "W2G",
+  "W2E",
+  "W2C",
+  "W2A",
+  "N2M",
+  "N2K",
+  "N2H",
+  "N2F",
+  "N2D",
+  "N2B",
+  "N2N",
+  "N2L",
+  "N2J",
+  "N2G",
+  "N2E",
+  "N2C",
+  "N2A"
+ ],
+ "sections": [
+  {
+   "id": "E1H",
+   "name": "E1H",
+   "grade": null,
+   "remain": 271,
+   "max": 315,
+   "sold": 11
+  },
+  {
+   "id": "E1G",
+   "name": "E1G",
+   "grade": null,
+   "remain": 280,
+   "max": 648,
+   "sold": 88
+  },
+  {
+   "id": "E1F",
+   "name": "E1F",
+   "grade": null,
+   "remain": 16,
+   "max": 648,
+   "sold": 55
+  },
+  {
+   "id": "E1E",
+   "name": "E1E",
+   "grade": null,
+   "remain": 393,
+   "max": 636,
+   "sold": 80
+  },
+  {
+   "id": "E1D",
+   "name": "E1D",
+   "grade": null,
+   "remain": 376,
+   "max": 648,
+   "sold": 42
+  },
+  {
+   "id": "E1C",
+   "name": "E1C",
+   "grade": null,
+   "remain": 93,
+   "max": 648,
+   "sold": 151
+  },
+  {
+   "id": "E1B",
+   "name": "E1B",
+   "grade": null,
+   "remain": 605,
+   "max": 648,
+   "sold": 30
+  },
+  {
+   "id": "E1A",
+   "name": "E1A",
+   "grade": null,
+   "remain": 306,
+   "max": 314,
+   "sold": 7
+  },
+  {
+   "id": "E2R테이블",
+   "name": "E2R 테이블",
+   "grade": null,
+   "remain": 11,
+   "max": 13,
+   "sold": 0
+  },
+  {
+   "id": "E2R",
+   "name": "E2R",
+   "grade": null,
+   "remain": null,
+   "max": 69,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2P테이블",
+   "name": "E2P 테이블",
+   "grade": null,
+   "remain": 23,
+   "max": 23,
+   "sold": 0
+  },
+  {
+   "id": "E2P",
+   "name": "E2P",
+   "grade": null,
+   "remain": null,
+   "max": 90,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2M테이블",
+   "name": "E2M 테이블",
+   "grade": null,
+   "remain": 25,
+   "max": 25,
+   "sold": 0
+  },
+  {
+   "id": "E2M",
+   "name": "E2M",
+   "grade": null,
+   "remain": null,
+   "max": 90,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2K테이블",
+   "name": "E2K 테이블",
+   "grade": null,
+   "remain": 20,
+   "max": 25,
+   "sold": 0
+  },
+  {
+   "id": "E2K",
+   "name": "E2K",
+   "grade": null,
+   "remain": null,
+   "max": 90,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2H테이블",
+   "name": "E2H 테이블",
+   "grade": null,
+   "remain": 25,
+   "max": 25,
+   "sold": 0
+  },
+  {
+   "id": "E2H",
+   "name": "E2H",
+   "grade": null,
+   "remain": null,
+   "max": 90,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2F테이블",
+   "name": "E2F 테이블",
+   "grade": null,
+   "remain": 25,
+   "max": 25,
+   "sold": 0
+  },
+  {
+   "id": "E2F",
+   "name": "E2F",
+   "grade": null,
+   "remain": null,
+   "max": 90,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2D테이블",
+   "name": "E2D 테이블",
+   "grade": null,
+   "remain": 23,
+   "max": 23,
+   "sold": 0
+  },
+  {
+   "id": "E2D",
+   "name": "E2D",
+   "grade": null,
+   "remain": null,
+   "max": 90,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2B테이블",
+   "name": "E2B 테이블",
+   "grade": null,
+   "remain": 13,
+   "max": 13,
+   "sold": 0
+  },
+  {
+   "id": "E2B",
+   "name": "E2B",
+   "grade": null,
+   "remain": null,
+   "max": 67,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2S",
+   "name": "E2S",
+   "grade": null,
+   "remain": null,
+   "max": 167,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2Q",
+   "name": "E2Q",
+   "grade": null,
+   "remain": null,
+   "max": 615,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2N",
+   "name": "E2N",
+   "grade": null,
+   "remain": null,
+   "max": 785,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2L",
+   "name": "E2L",
+   "grade": null,
+   "remain": null,
+   "max": 884,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2J",
+   "name": "E2J",
+   "grade": null,
+   "remain": null,
+   "max": 855,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2G",
+   "name": "E2G",
+   "grade": null,
+   "remain": null,
+   "max": 885,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2E",
+   "name": "E2E",
+   "grade": null,
+   "remain": null,
+   "max": 785,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2C",
+   "name": "E2C",
+   "grade": null,
+   "remain": null,
+   "max": 616,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "E2A",
+   "name": "E2A",
+   "grade": null,
+   "remain": null,
+   "max": 167,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S1F",
+   "name": "S1F",
+   "grade": null,
+   "remain": 309,
+   "max": 316,
+   "sold": 1
+  },
+  {
+   "id": "S1E",
+   "name": "S1E",
+   "grade": null,
+   "remain": 693,
+   "max": 720,
+   "sold": 9
+  },
+  {
+   "id": "S1D",
+   "name": "S1D",
+   "grade": null,
+   "remain": 632,
+   "max": 720,
+   "sold": 20
+  },
+  {
+   "id": "S1C",
+   "name": "S1C",
+   "grade": null,
+   "remain": 436,
+   "max": 696,
+   "sold": 173
+  },
+  {
+   "id": "S1B",
+   "name": "S1B",
+   "grade": null,
+   "remain": 653,
+   "max": 720,
+   "sold": 54
+  },
+  {
+   "id": "S1A",
+   "name": "S1A",
+   "grade": null,
+   "remain": 288,
+   "max": 315,
+   "sold": 19
+  },
+  {
+   "id": "S2M",
+   "name": "S2M",
+   "grade": null,
+   "remain": null,
+   "max": 95,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2K",
+   "name": "S2K",
+   "grade": null,
+   "remain": null,
+   "max": 150,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2H",
+   "name": "S2H",
+   "grade": null,
+   "remain": null,
+   "max": 150,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2F",
+   "name": "S2F",
+   "grade": null,
+   "remain": null,
+   "max": 145,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2D",
+   "name": "S2D",
+   "grade": null,
+   "remain": null,
+   "max": 150,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2B",
+   "name": "S2B",
+   "grade": null,
+   "remain": null,
+   "max": 95,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2N",
+   "name": "S2N",
+   "grade": null,
+   "remain": null,
+   "max": 167,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2L",
+   "name": "S2L",
+   "grade": null,
+   "remain": null,
+   "max": 605,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2J",
+   "name": "S2J",
+   "grade": null,
+   "remain": null,
+   "max": 655,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2G",
+   "name": "S2G",
+   "grade": null,
+   "remain": null,
+   "max": 176,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2G원정",
+   "name": "S2G 원정",
+   "grade": null,
+   "remain": null,
+   "max": 130,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2E",
+   "name": "S2E",
+   "grade": null,
+   "remain": null,
+   "max": 655,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2C",
+   "name": "S2C",
+   "grade": null,
+   "remain": null,
+   "max": 605,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "S2A",
+   "name": "S2A",
+   "grade": null,
+   "remain": null,
+   "max": 167,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W1A",
+   "name": "W1A",
+   "grade": null,
+   "remain": 307,
+   "max": 315,
+   "sold": 5
+  },
+  {
+   "id": "W1B",
+   "name": "W1B",
+   "grade": null,
+   "remain": 389,
+   "max": 504,
+   "sold": 31
+  },
+  {
+   "id": "W1P",
+   "name": "W1P",
+   "grade": null,
+   "remain": 449,
+   "max": 504,
+   "sold": 17
+  },
+  {
+   "id": "W1Q",
+   "name": "W1Q",
+   "grade": null,
+   "remain": 312,
+   "max": 315,
+   "sold": 2
+  },
+  {
+   "id": "W1C",
+   "name": "W1C",
+   "grade": null,
+   "remain": 174,
+   "max": 245,
+   "sold": 14
+  },
+  {
+   "id": "W1D",
+   "name": "W1D",
+   "grade": null,
+   "remain": 62,
+   "max": 133,
+   "sold": 14
+  },
+  {
+   "id": "W1M",
+   "name": "W1M",
+   "grade": null,
+   "remain": 71,
+   "max": 147,
+   "sold": 5
+  },
+  {
+   "id": "W1N",
+   "name": "W1N",
+   "grade": null,
+   "remain": 230,
+   "max": 252,
+   "sold": 2
+  },
+  {
+   "id": "W1G",
+   "name": "W1G",
+   "grade": null,
+   "remain": 62,
+   "max": 153,
+   "sold": 4
+  },
+  {
+   "id": "W1H",
+   "name": "W1H",
+   "grade": null,
+   "remain": 104,
+   "max": 143,
+   "sold": 6
+  },
+  {
+   "id": "W1J",
+   "name": "W1J",
+   "grade": null,
+   "remain": 57,
+   "max": 143,
+   "sold": 0
+  },
+  {
+   "id": "W1L",
+   "name": "W1L",
+   "grade": null,
+   "remain": 44,
+   "max": 72,
+   "sold": 2
+  },
+  {
+   "id": "W1F커플",
+   "name": "H 커플",
+   "grade": null,
+   "remain": 4,
+   "max": 24,
+   "sold": 4
+  },
+  {
+   "id": "W1K커플",
+   "name": "A 커플",
+   "grade": null,
+   "remain": 22,
+   "max": 24,
+   "sold": 0
+  },
+  {
+   "id": "W1F",
+   "name": "W1F",
+   "grade": null,
+   "remain": 148,
+   "max": 208,
+   "sold": 18
+  },
+  {
+   "id": "W1K",
+   "name": "W1K",
+   "grade": null,
+   "remain": 200,
+   "max": 234,
+   "sold": 15
+  },
+  {
+   "id": "W2R테이블",
+   "name": "W2R 테이블",
+   "grade": null,
+   "remain": 15,
+   "max": 15,
+   "sold": 0
+  },
+  {
+   "id": "W2R",
+   "name": "W2R",
+   "grade": null,
+   "remain": null,
+   "max": 146,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2P테이블",
+   "name": "W2P 테이블",
+   "grade": null,
+   "remain": 19,
+   "max": 19,
+   "sold": 0
+  },
+  {
+   "id": "W2P",
+   "name": "W2P",
+   "grade": null,
+   "remain": null,
+   "max": 161,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2D테이블",
+   "name": "W2D 테이블",
+   "grade": null,
+   "remain": 19,
+   "max": 19,
+   "sold": 0
+  },
+  {
+   "id": "W2D",
+   "name": "W2D",
+   "grade": null,
+   "remain": null,
+   "max": 161,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2B테이블",
+   "name": "W2B 테이블",
+   "grade": null,
+   "remain": 15,
+   "max": 15,
+   "sold": 0
+  },
+  {
+   "id": "W2B",
+   "name": "W2B",
+   "grade": null,
+   "remain": null,
+   "max": 146,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2M",
+   "name": "W2M",
+   "grade": null,
+   "remain": 49,
+   "max": 50,
+   "sold": 1
+  },
+  {
+   "id": "W2K",
+   "name": "W2K",
+   "grade": null,
+   "remain": 28,
+   "max": 32,
+   "sold": 0
+  },
+  {
+   "id": "W2H",
+   "name": "W2H",
+   "grade": null,
+   "remain": 28,
+   "max": 32,
+   "sold": 1
+  },
+  {
+   "id": "W2F",
+   "name": "W2F",
+   "grade": null,
+   "remain": 46,
+   "max": 50,
+   "sold": 4
+  },
+  {
+   "id": "W2S",
+   "name": "W2S",
+   "grade": null,
+   "remain": null,
+   "max": 138,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2Q",
+   "name": "W2Q",
+   "grade": null,
+   "remain": null,
+   "max": 496,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2N",
+   "name": "W2N",
+   "grade": null,
+   "remain": null,
+   "max": 537,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2L",
+   "name": "W2L",
+   "grade": null,
+   "remain": null,
+   "max": 226,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2G",
+   "name": "W2G",
+   "grade": null,
+   "remain": null,
+   "max": 417,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2E",
+   "name": "W2E",
+   "grade": null,
+   "remain": null,
+   "max": 537,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2C",
+   "name": "W2C",
+   "grade": null,
+   "remain": null,
+   "max": 496,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "W2A",
+   "name": "W2A",
+   "grade": null,
+   "remain": null,
+   "max": 139,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N1F",
+   "name": "N1F",
+   "grade": null,
+   "remain": 263,
+   "max": 318,
+   "sold": 32
+  },
+  {
+   "id": "N1E",
+   "name": "N1E",
+   "grade": null,
+   "remain": 477,
+   "max": 600,
+   "sold": 49
+  },
+  {
+   "id": "N1D",
+   "name": "N1D",
+   "grade": null,
+   "remain": 250,
+   "max": 600,
+   "sold": 80
+  },
+  {
+   "id": "N1C",
+   "name": "N1C",
+   "grade": null,
+   "remain": 203,
+   "max": 600,
+   "sold": 87
+  },
+  {
+   "id": "N1B",
+   "name": "N1B",
+   "grade": null,
+   "remain": 444,
+   "max": 600,
+   "sold": 35
+  },
+  {
+   "id": "N1A",
+   "name": "N1A",
+   "grade": null,
+   "remain": 291,
+   "max": 335,
+   "sold": 11
+  },
+  {
+   "id": "N2M",
+   "name": "N2M",
+   "grade": null,
+   "remain": null,
+   "max": 95,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2K",
+   "name": "N2K",
+   "grade": null,
+   "remain": null,
+   "max": 150,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2H",
+   "name": "N2H",
+   "grade": null,
+   "remain": null,
+   "max": 150,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2F",
+   "name": "N2F",
+   "grade": null,
+   "remain": null,
+   "max": 150,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2D",
+   "name": "N2D",
+   "grade": null,
+   "remain": null,
+   "max": 150,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2B",
+   "name": "N2B",
+   "grade": null,
+   "remain": null,
+   "max": 95,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2N",
+   "name": "N2N",
+   "grade": null,
+   "remain": null,
+   "max": 168,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2L",
+   "name": "N2L",
+   "grade": null,
+   "remain": null,
+   "max": 605,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2J",
+   "name": "N2J",
+   "grade": null,
+   "remain": null,
+   "max": 655,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2G",
+   "name": "N2G",
+   "grade": null,
+   "remain": null,
+   "max": 312,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2E",
+   "name": "N2E",
+   "grade": null,
+   "remain": null,
+   "max": 655,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2C",
+   "name": "N2C",
+   "grade": null,
+   "remain": null,
+   "max": 605,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "N2A",
+   "name": "N2A",
+   "grade": null,
+   "remain": null,
+   "max": 167,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "코너라",
+   "name": "코너 라",
+   "grade": null,
+   "remain": 85,
+   "max": 85,
+   "sold": -4
+  },
+  {
+   "id": "코너마",
+   "name": "코너 마",
+   "grade": null,
+   "remain": 85,
+   "max": 85,
+   "sold": 0
+  },
+  {
+   "id": "코너바",
+   "name": "코너 바",
+   "grade": null,
+   "remain": 85,
+   "max": 85,
+   "sold": 0
+  },
+  {
+   "id": "코너사",
+   "name": "코너 사",
+   "grade": null,
+   "remain": 85,
+   "max": 85,
+   "sold": 0
+  },
+  {
+   "id": "코너아",
+   "name": "코너 아",
+   "grade": null,
+   "remain": 70,
+   "max": 85,
+   "sold": 0
+  },
+  {
+   "id": "코너가",
+   "name": "코너 가",
+   "grade": null,
+   "remain": 73,
+   "max": 85,
+   "sold": 0
+  },
+  {
+   "id": "코너나",
+   "name": "코너 나",
+   "grade": null,
+   "remain": 80,
+   "max": 85,
+   "sold": 3
+  },
+  {
+   "id": "코너다",
+   "name": "코너 다",
+   "grade": null,
+   "remain": 73,
+   "max": 85,
+   "sold": 12
+  }
+ ],
+ "summary": "전북현대 vs 감바 오사카 2026.12.02(수) 19:00 예매 현황 (시험 집계) (12.02 18:14 기준)\n\n예매 4,611석 / 15,545석 (29.7%)\n원정석 예매 369석 / 1,816석 (20.3%)\n12.01 20:43 이후 +1,190석\n\n미판매: E2A, E2B, E2C, E2D, E2E, E2F, E2G, E2H, E2J, E2K, E2L, E2M, E2N, E2P, E2Q, E2R, E2S, N2A, N2B, N2C, N2D, N2E, N2F, N2G, N2H, N2J, N2K, N2L, N2M, N2N, S2A, S2B, S2C, S2D, S2E, S2F, S2G, S2G 원정, S2H, S2J, S2K, S2L, S2M, S2N, W2A, W2B, W2C, W2D, W2E, W2G, W2L, W2N, W2P, W2Q, W2R, W2S",
+ "images": {
+  "board": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/jeonbuk/latest.png",
+  "story": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/jeonbuk/latest-story.png"
+ },
+ "history": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/jeonbuk/history.json"
+}

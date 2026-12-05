@@ -1,0 +1,813 @@
+{
+ "app": "fc-anyang-seats",
+ "version": 1,
+ "updatedAt": "2026-12-01T08:23:00+09:00",
+ "match": {
+  "opponent": "FC서울",
+  "kickoff": "2026-12-02T19:00:00+09:00",
+  "venue": "서울월드컵경기장",
+  "home": "FC서울",
+  "away": "멜버른 빅토리 FC",
+  "test": true,
+  "competition": "ACL2",
+  "attendance": null,
+  "awayAttendance": null
+ },
+ "capacity": 30452,
+ "available": 26994,
+ "booked": 3458,
+ "awayCapacity": 6177,
+ "awayBooked": 0,
+ "awayRemain": 6177,
+ "groups": [],
+ "sinceBase": {
+  "at": "2026-11-30T15:47:00+09:00",
+  "booked": 101
+ },
+ "soldOut": [
+  "SKYPUB1",
+  "SKYPUB1테라스",
+  "SKYPUB2",
+  "SKYPUB2테라스",
+  "패밀리라운지"
+ ],
+ "unknown": [],
+ "unsold": [
+  "ES",
+  "ER",
+  "EQ",
+  "EP",
+  "EN",
+  "EM",
+  "EL",
+  "EK",
+  "NG",
+  "ET",
+  "EJ",
+  "SP",
+  "SN",
+  "SM",
+  "SL",
+  "SK",
+  "SJ",
+  "SH",
+  "SG",
+  "WX",
+  "WW",
+  "WV",
+  "WU",
+  "WT",
+  "WS",
+  "WR",
+  "WQ",
+  "WP",
+  "WN",
+  "NP",
+  "NN",
+  "NM",
+  "NL",
+  "NK",
+  "NJ",
+  "NH"
+ ],
+ "sections": [
+  {
+   "id": "EG앞",
+   "name": "EG 앞",
+   "grade": null,
+   "remain": 502,
+   "max": 541,
+   "sold": 0
+  },
+  {
+   "id": "EF앞",
+   "name": "EF 앞",
+   "grade": null,
+   "remain": 426,
+   "max": 476,
+   "sold": -2
+  },
+  {
+   "id": "EE앞",
+   "name": "EE 앞",
+   "grade": null,
+   "remain": 318,
+   "max": 416,
+   "sold": 0
+  },
+  {
+   "id": "ED앞",
+   "name": "ED 앞",
+   "grade": null,
+   "remain": 345,
+   "max": 416,
+   "sold": -3
+  },
+  {
+   "id": "EC앞",
+   "name": "EC 앞",
+   "grade": null,
+   "remain": 441,
+   "max": 476,
+   "sold": 0
+  },
+  {
+   "id": "EB앞",
+   "name": "EB 앞",
+   "grade": null,
+   "remain": 500,
+   "max": 544,
+   "sold": 0
+  },
+  {
+   "id": "EG",
+   "name": "EG",
+   "grade": null,
+   "remain": 580,
+   "max": 583,
+   "sold": 1
+  },
+  {
+   "id": "EF",
+   "name": "EF",
+   "grade": null,
+   "remain": 709,
+   "max": 756,
+   "sold": 4
+  },
+  {
+   "id": "EE",
+   "name": "EE",
+   "grade": null,
+   "remain": 614,
+   "max": 756,
+   "sold": 15
+  },
+  {
+   "id": "ED",
+   "name": "ED",
+   "grade": null,
+   "remain": 707,
+   "max": 756,
+   "sold": 10
+  },
+  {
+   "id": "EC",
+   "name": "EC",
+   "grade": null,
+   "remain": 751,
+   "max": 756,
+   "sold": 0
+  },
+  {
+   "id": "EB",
+   "name": "EB",
+   "grade": null,
+   "remain": 966,
+   "max": 973,
+   "sold": 0
+  },
+  {
+   "id": "ES",
+   "name": "ES",
+   "grade": null,
+   "remain": null,
+   "max": 750,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "ER",
+   "name": "ER",
+   "grade": null,
+   "remain": null,
+   "max": 761,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "EQ",
+   "name": "EQ",
+   "grade": null,
+   "remain": null,
+   "max": 757,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "EP",
+   "name": "EP",
+   "grade": null,
+   "remain": null,
+   "max": 798,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "EN",
+   "name": "EN",
+   "grade": null,
+   "remain": null,
+   "max": 773,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "EM",
+   "name": "EM",
+   "grade": null,
+   "remain": null,
+   "max": 758,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "EL",
+   "name": "EL",
+   "grade": null,
+   "remain": null,
+   "max": 762,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "EK",
+   "name": "EK",
+   "grade": null,
+   "remain": null,
+   "max": 771,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NA",
+   "name": "NA",
+   "grade": null,
+   "remain": 888,
+   "max": 888,
+   "sold": 0
+  },
+  {
+   "id": "EH앞",
+   "name": "EH 앞",
+   "grade": null,
+   "remain": 41,
+   "max": 46,
+   "sold": 0
+  },
+  {
+   "id": "EH",
+   "name": "EH",
+   "grade": null,
+   "remain": 815,
+   "max": 848,
+   "sold": 0
+  },
+  {
+   "id": "NG",
+   "name": "NG",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "ET",
+   "name": "ET",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "EA앞",
+   "name": "EA 앞",
+   "grade": null,
+   "remain": 44,
+   "max": 45,
+   "sold": 0
+  },
+  {
+   "id": "EA",
+   "name": "EA",
+   "grade": null,
+   "remain": 241,
+   "max": 300,
+   "sold": 0
+  },
+  {
+   "id": "SF",
+   "name": "SF",
+   "grade": null,
+   "remain": 692,
+   "max": 692,
+   "sold": 0
+  },
+  {
+   "id": "EJ",
+   "name": "EJ",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SP",
+   "name": "SP",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SE",
+   "name": "SE",
+   "grade": null,
+   "remain": 1338,
+   "max": 1338,
+   "sold": 0
+  },
+  {
+   "id": "SD",
+   "name": "SD",
+   "grade": null,
+   "remain": 1076,
+   "max": 1076,
+   "sold": 0
+  },
+  {
+   "id": "SC",
+   "name": "SC",
+   "grade": null,
+   "remain": 1076,
+   "max": 1076,
+   "sold": 0
+  },
+  {
+   "id": "SB",
+   "name": "SB",
+   "grade": null,
+   "remain": 1370,
+   "max": 1370,
+   "sold": 0
+  },
+  {
+   "id": "SN",
+   "name": "SN",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SM",
+   "name": "SM",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SL",
+   "name": "SL",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SK",
+   "name": "SK",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SJ",
+   "name": "SJ",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SH",
+   "name": "SH",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SA",
+   "name": "SA",
+   "grade": null,
+   "remain": 625,
+   "max": 625,
+   "sold": 0
+  },
+  {
+   "id": "WH",
+   "name": "WH",
+   "grade": null,
+   "remain": 850,
+   "max": 876,
+   "sold": 0
+  },
+  {
+   "id": "SG",
+   "name": "SG",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WX",
+   "name": "WX",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WG앞",
+   "name": "WG 앞",
+   "grade": null,
+   "remain": 532,
+   "max": 532,
+   "sold": 0
+  },
+  {
+   "id": "WF",
+   "name": "WF",
+   "grade": null,
+   "remain": 475,
+   "max": 490,
+   "sold": 0
+  },
+  {
+   "id": "WE",
+   "name": "WE",
+   "grade": null,
+   "remain": 49,
+   "max": 126,
+   "sold": 0
+  },
+  {
+   "id": "WD",
+   "name": "WD",
+   "grade": null,
+   "remain": 80,
+   "max": 112,
+   "sold": 4
+  },
+  {
+   "id": "WC",
+   "name": "WC",
+   "grade": null,
+   "remain": 410,
+   "max": 490,
+   "sold": 1
+  },
+  {
+   "id": "WB앞",
+   "name": "WB 앞",
+   "grade": null,
+   "remain": 511,
+   "max": 532,
+   "sold": 0
+  },
+  {
+   "id": "WG",
+   "name": "WG",
+   "grade": null,
+   "remain": 565,
+   "max": 661,
+   "sold": 1
+  },
+  {
+   "id": "WM",
+   "name": "WM",
+   "grade": null,
+   "remain": 822,
+   "max": 829,
+   "sold": 1
+  },
+  {
+   "id": "WL",
+   "name": "VIP L",
+   "grade": null,
+   "remain": 234,
+   "max": 537,
+   "sold": 0
+  },
+  {
+   "id": "WK",
+   "name": "VIP K",
+   "grade": null,
+   "remain": 217,
+   "max": 537,
+   "sold": 4
+  },
+  {
+   "id": "WJ",
+   "name": "WJ",
+   "grade": null,
+   "remain": 401,
+   "max": 588,
+   "sold": 0
+  },
+  {
+   "id": "WB",
+   "name": "WB",
+   "grade": null,
+   "remain": 358,
+   "max": 604,
+   "sold": 1
+  },
+  {
+   "id": "W센터",
+   "name": "W센터",
+   "grade": null,
+   "remain": 537,
+   "max": 650,
+   "sold": 3
+  },
+  {
+   "id": "WW",
+   "name": "WW",
+   "grade": null,
+   "remain": null,
+   "max": 742,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WV",
+   "name": "WV",
+   "grade": null,
+   "remain": null,
+   "max": 1110,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WU",
+   "name": "WU",
+   "grade": null,
+   "remain": null,
+   "max": 445,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WT",
+   "name": "WT",
+   "grade": null,
+   "remain": null,
+   "max": 630,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WS",
+   "name": "WS",
+   "grade": null,
+   "remain": null,
+   "max": 593,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WR",
+   "name": "WR",
+   "grade": null,
+   "remain": null,
+   "max": 450,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WQ",
+   "name": "WQ",
+   "grade": null,
+   "remain": null,
+   "max": 1138,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WP",
+   "name": "WP",
+   "grade": null,
+   "remain": null,
+   "max": 749,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "WA",
+   "name": "WA",
+   "grade": null,
+   "remain": 811,
+   "max": 1099,
+   "sold": 0
+  },
+  {
+   "id": "NF",
+   "name": "NF",
+   "grade": null,
+   "remain": 804,
+   "max": 804,
+   "sold": 4
+  },
+  {
+   "id": "WN",
+   "name": "WN",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NP",
+   "name": "NP",
+   "grade": null,
+   "remain": null,
+   "max": null,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NE",
+   "name": "NE",
+   "grade": null,
+   "remain": 1196,
+   "max": 1354,
+   "sold": 12
+  },
+  {
+   "id": "ND",
+   "name": "ND",
+   "grade": null,
+   "remain": 785,
+   "max": 947,
+   "sold": 21
+  },
+  {
+   "id": "NC",
+   "name": "NC",
+   "grade": null,
+   "remain": 871,
+   "max": 947,
+   "sold": 19
+  },
+  {
+   "id": "NB",
+   "name": "NB",
+   "grade": null,
+   "remain": 1306,
+   "max": 1355,
+   "sold": 5
+  },
+  {
+   "id": "NN",
+   "name": "NN",
+   "grade": null,
+   "remain": null,
+   "max": 744,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NM",
+   "name": "NM",
+   "grade": null,
+   "remain": null,
+   "max": 751,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NL",
+   "name": "NL",
+   "grade": null,
+   "remain": null,
+   "max": 717,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NK",
+   "name": "NK",
+   "grade": null,
+   "remain": null,
+   "max": 721,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NJ",
+   "name": "NJ",
+   "grade": null,
+   "remain": null,
+   "max": 752,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "NH",
+   "name": "NH",
+   "grade": null,
+   "remain": null,
+   "max": 767,
+   "unsold": true,
+   "sold": 0
+  },
+  {
+   "id": "SKYPUB1",
+   "name": "SKY PUB1",
+   "grade": null,
+   "remain": 0,
+   "max": 50,
+   "sold": 0
+  },
+  {
+   "id": "SKYPUB1테라스",
+   "name": "PUB1 테라스",
+   "grade": null,
+   "remain": 0,
+   "max": 58,
+   "sold": 0
+  },
+  {
+   "id": "스카이라운지테라스",
+   "name": "라운지 테라스",
+   "grade": null,
+   "remain": 19,
+   "max": 74,
+   "sold": 0
+  },
+  {
+   "id": "스카이라운지실내",
+   "name": "라운지 실내",
+   "grade": null,
+   "remain": 12,
+   "max": 36,
+   "sold": 0
+  },
+  {
+   "id": "스카이룸",
+   "name": "스카이룸",
+   "grade": null,
+   "remain": 84,
+   "max": 276,
+   "sold": 0
+  },
+  {
+   "id": "SKYPUB2",
+   "name": "SKY PUB2",
+   "grade": null,
+   "remain": 0,
+   "max": 50,
+   "sold": 0
+  },
+  {
+   "id": "SKYPUB2테라스",
+   "name": "PUB2 테라스",
+   "grade": null,
+   "remain": 0,
+   "max": 50,
+   "sold": 0
+  },
+  {
+   "id": "패밀리라운지",
+   "name": "패밀리 라운지",
+   "grade": null,
+   "remain": 0,
+   "max": 35,
+   "sold": 0
+  }
+ ],
+ "summary": "FC서울 vs 멜버른 빅토리 FC 2026.12.02(수) 19:00 예매 현황 (시험 집계) (12.01 08:23 기준)\n\n예매 3,458석 / 30,452석 (11.4%)\n원정석 예매 0석 / 6,177석 (0.0%)\n11.30 15:47 이후 +101석\n\n매진: PUB1 테라스, PUB2 테라스, SKY PUB1, SKY PUB2, 패밀리 라운지\n미판매: EJ, EK, EL, EM, EN, EP, EQ, ER, ES, ET, NG, NH, NJ, NK, NL, NM, NN, NP, SG, SH, SJ, SK, SL, SM, SN, SP, WN, WP, WQ, WR, WS, WT, WU, WV, WW, WX",
+ "images": {
+  "board": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/seoul/latest.png",
+  "story": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/seoul/latest-story.png"
+ },
+ "history": "https://raw.githubusercontent.com/goormigrm/fc-anyang-seats/data/test/seoul/history.json"
+}
