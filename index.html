@@ -473,10 +473,12 @@ const STADIUMS = {
       poly('스카이테이블E', [[525, 1352], [1478, 1352], [1650, 1205], [1700, 1200], [1495, 1400], [525, 1400]], [[525, 1352], [1460, 1400]]);
       // 모서리: 왼쪽 아래 E1(S5 아래부터 E2 뒷줄 옆까지 비스듬한 칸), 오른쪽 아래 E9(안쪽 띠)·E-TABLE(바깥 띠)
       poly('E1', [[352, 1190], [455, 1172], [548, 1252], [522, 1345]], [[405, 1220], [515, 1290]]);
-      // 오른쪽 아래 모서리 띠 두 개: E8 쪽에서 N1 아래까지 비스듬히, 안쪽 E9(폭 32), 바깥 E-TABLE(폭 46). 글자는 띠 방향 (12/06 사용자: 너무 가늘게 그려 없어 보임)
-      const strip = (id, a, b, wd) => { const [A, B] = [m(a), m(b)], L = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], h = wd * 284 / 585 / 2, nx = -d[1] * h, ny = d[0] * h, c = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], r = v => +v.toFixed(1);
-        SECTIONS.push({ id, poly: [[A[0] + nx, A[1] + ny], [B[0] + nx, B[1] + ny], [B[0] - nx, B[1] - ny], [A[0] - nx, A[1] - ny]].map(p => p.map(r)), lab: [r(c[0] - L / 2), r(c[1] - h), r(L), r(2 * h)], rot: r(Math.atan2(d[1], d[0]) * 180 / Math.PI) }); };
-      strip('E9', [1447, 1266], [1562, 1181], 32); strip('E테이블', [1461, 1322], [1622, 1193], 46);
+      // 오른쪽 아래 모서리 띠 두 개(안쪽 E9, 바깥 E-TABLE): 사다리꼴. 아래 끝은 E8 뒷줄의 비스듬한 오른쪽 변과, 위 끝은 N1 바깥 칸의 비스듬한 아랫변과 나란함
+      // (12/06 사용자: 끝을 띠와 직각으로 자른 누운 직사각형은 안내도와 다름). 꼭짓점은 안내도에서 잰 값 [위 왼쪽, 위 오른쪽, 아래 오른쪽, 아래 왼쪽], 글자는 띠 방향
+      const band = (id, pts) => { const P = pts.map(m), mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], A = mid(P[3], P[2]), B = mid(P[0], P[1]), c = mid(A, B), r = v => +v.toFixed(1);
+        const L = Math.hypot(B[0] - A[0], B[1] - A[1]), h = Math.min(Math.hypot(P[0][0] - P[1][0], P[0][1] - P[1][1]), Math.hypot(P[2][0] - P[3][0], P[2][1] - P[3][1]));
+        SECTIONS.push({ id, poly: P, lab: [r(c[0] - L * 0.4), r(c[1] - h / 2), r(L * 0.8), r(h)], rot: r(Math.atan2(B[1] - A[1], B[0] - A[0]) * 180 / Math.PI) }); };
+      band('E9', [[1530, 1176], [1566, 1183], [1454, 1285], [1444, 1260]]); band('E테이블', [[1576, 1183], [1636, 1195], [1472, 1345], [1455, 1296]]);
       SECTIONS.forEach(x => { const n = { 스카이테이블E: 'SKY TABLE E', 스카이테이블S: 'SKY TABLE S', 스카이테이블N: 'SKY TABLE N', E테이블: 'E-TABLE', 프리미엄T1: '프리미엄 T1', 프리미엄T2: '프리미엄 T2', 스탠딩: 'S3 스탠딩' }[x.id] || (x.id.endsWith('앞') && x.id.slice(0, -1) + ' 앞'); if (n) x.name = n; });
     } },
   // 강릉종합운동장 (강원 좌석도, 트랙 있는 타원): E 아래 E1~E9, 위 E10~E15·테이블석, 트랙 안 N1~N5(응원석), S 원정석 S2~S4, 중립응원석 S6~S10,
@@ -2306,7 +2308,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.12.06 23:12';
+const APP_VERSION = '2026.12.06 23:16';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
