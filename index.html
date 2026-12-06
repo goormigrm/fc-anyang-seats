@@ -466,11 +466,15 @@ const STADIUMS = {
       [['E2', 555, 645], ['E3', 650, 785], ['E4', 790, 925], ['E5', 930, 1033], ['E6', 1092, 1200], ['E7', 1205, 1335], ['E8', 1340, 1435]].forEach(([id, a, b]) => box(id + '앞', a, 1195, b, 1250));
       poly('E2', [[545, 1258], [645, 1258], [645, 1345], [520, 1345]]);
       [['E3', 650, 785], ['E4', 790, 925], ['E5', 930, 1060], ['E6', 1065, 1200], ['E7', 1205, 1335]].forEach(([id, a, b]) => box(id, a, 1258, b, 1345));
-      poly('E8', [[1340, 1258], [1440, 1258], [1465, 1345], [1340, 1345]]); box('스카이테이블E', 525, 1352, 1460, 1400);
+      poly('E8', [[1340, 1258], [1440, 1258], [1465, 1345], [1340, 1345]]);
+      // SKY TABLE(E): 아래 띠에서 오른쪽 아래 모서리의 E-TABLE 뒤까지 비스듬히 이어짐 (12/06 사용자)
+      poly('스카이테이블E', [[525, 1352], [1478, 1352], [1650, 1205], [1700, 1200], [1495, 1400], [525, 1400]], [[525, 1352], [1460, 1400]]);
       // 모서리: 왼쪽 아래 E1(S5 아래부터 E2 뒷줄 옆까지 비스듬한 칸), 오른쪽 아래 E9(안쪽 띠)·E-TABLE(바깥 띠)
       poly('E1', [[352, 1190], [462, 1174], [548, 1252], [522, 1345]], [[405, 1220], [515, 1290]]);
-      poly('E9', [[1442, 1250], [1530, 1178], [1560, 1186], [1468, 1262]], [[1468, 1205], [1530, 1238]]);
-      poly('E테이블', [[1462, 1318], [1600, 1192], [1640, 1196], [1482, 1345]], [[1500, 1245], [1600, 1300]]);
+      // 오른쪽 아래 모서리 띠 두 개: E8 쪽에서 N1 아래까지 비스듬히, 안쪽 E9(폭 32), 바깥 E-TABLE(폭 46). 글자는 띠 방향 (12/06 사용자: 너무 가늘게 그려 없어 보임)
+      const strip = (id, a, b, wd) => { const [A, B] = [m(a), m(b)], L = Math.hypot(B[0] - A[0], B[1] - A[1]), d = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], h = wd * 284 / 585 / 2, nx = -d[1] * h, ny = d[0] * h, c = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], r = v => +v.toFixed(1);
+        SECTIONS.push({ id, poly: [[A[0] + nx, A[1] + ny], [B[0] + nx, B[1] + ny], [B[0] - nx, B[1] - ny], [A[0] - nx, A[1] - ny]].map(p => p.map(r)), lab: [r(c[0] - L / 2), r(c[1] - h), r(L), r(2 * h)], rot: r(Math.atan2(d[1], d[0]) * 180 / Math.PI) }); };
+      strip('E9', [1447, 1266], [1562, 1181], 32); strip('E테이블', [1461, 1322], [1622, 1193], 46);
       SECTIONS.forEach(x => { const n = { 스카이테이블E: 'SKY TABLE E', 스카이테이블S: 'SKY TABLE S', 스카이테이블N: 'SKY TABLE N', E테이블: 'E-TABLE', 프리미엄T1: '프리미엄 T1', 프리미엄T2: '프리미엄 T2', 스탠딩: 'S3 스탠딩' }[x.id] || (x.id.endsWith('앞') && x.id.slice(0, -1) + ' 앞'); if (n) x.name = n; });
     } },
   // 강릉종합운동장 (강원 좌석도, 트랙 있는 타원): E 아래 E1~E9, 위 E10~E15·테이블석, 트랙 안 N1~N5(응원석), S 원정석 S2~S4, 중립응원석 S6~S10,
@@ -1069,12 +1073,14 @@ function build(story) {
     if (s.rect || s.poly) {  // poly: 비스듬한 칸(대구 E1, E9), lab: 글자를 넣을 상자 [x, y, w, h] (없으면 칸을 둘러싼 상자)
       const [x, y, w, h] = s.lab || s.rect || (([xs, ys]) => [Math.min(...xs), Math.min(...ys), Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys)])([s.poly.map(p => p[0]), s.poly.map(p => p[1])]);
       parts.push(s.poly ? `<path ${dz} d="M${s.poly.map(p => p.join(',')).join('L')}Z" fill="${v.fill}" ${stroke}/>` : `<rect ${dz} x="${x}" y="${y}" width="${w}" height="${h}" fill="${v.fill}" ${stroke}/>`);
+      const k0 = parts.length;  // rot: 비스듬한 띠(대구 E9, E-TABLE)는 글자도 띠 방향으로 (lab 은 돌리기 전 상자)
       const one = [...lines, dl].join(' ').trim().replace('잔여 ', '잔여'), fit = (len, max) => +Math.max(7, Math.min(max, (len - 4) / Math.max(1, tw(one, 1)))).toFixed(1);  // 칸에 맞게 줄임
       if (w < 40) parts.push(`<text transform="translate(${x + w / 2},${y + h / 2}) rotate(-90)" y="5" font-size="${fit(h, 13)}" font-weight="700" fill="${v.ink}" text-anchor="middle">`
         + esc(one) + '</text>');  // 좁고 긴 칸(스탠딩석, 퍼스트석)은 세로 글자
       else if (h < 40) parts.push(text(x + w / 2, y + h / 2 + 4, one, fit(w, 12), v.ink, 700));  // 낮은 칸은 한 줄
       else if (w < 60 && v.sub[0]?.includes('/')) parts.push(label(x + w / 2, y + h / 2, [lines[0], ...v.sub[0].replace('/', ' /').split(' '), dl].filter(Boolean), v.ink, hi));
       else { const ls = [...(w < 60 ? lines.map(l => l.replace('잔여 ', '')) : lines), dl].filter(Boolean); parts.push(label(x + w / 2, y + h / 2, ls, v.ink, hi, Math.min(1, (w - 8) / Math.max(...ls.map((l, i) => tw(l, i ? 13 : 15)))))); }
+      if (s.rot) parts.push(`<g transform="rotate(${s.rot} ${x + w / 2} ${y + h / 2})">${parts.splice(k0).join('')}</g>`);
     } else {
       s.ring.forEach(([a, b, ri, ro]) => parts.push(`<path ${dz} d="${ring(a, b, ri, ro)}" fill="${v.fill}" ${stroke}/>`));
       // 팔지 않는 줄(막힌 좌석)이 칸의 10% 넘으면 그만큼 칸 바깥쪽(뒷줄 쪽)을 미판매 빗금으로 (11/18 사용자: 수원 N8~N12 를 눈으로 알아보게)
@@ -2298,7 +2304,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.12.06 23:05';
+const APP_VERSION = '2026.12.06 23:10';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
