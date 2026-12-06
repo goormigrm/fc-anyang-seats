@@ -441,6 +441,26 @@ const STADIUMS = {
       at(['W바', 'W마'], [3.484, 3.59, 3.693], T2); at(['WH', 'WI', 'WJ', 'WK', 'WL', 'WM'], [5.066, 5.129, 5.192, 5.257, 5.321, 5.388, 5.455], T2);
       SECTIONS.forEach(x => { if (x.id === '다이나믹테이블석') x.name = '다이나믹T'; });
     } },
+  // 대구iM뱅크PARK (12/06 사용자 좌석도, 2025.1 DGB대구은행파크에서 이름 바뀜). 다른 구장처럼 위 E, 오른쪽 S, 아래 W, 왼쪽 N (좌석도는 위 W, 아래 E 라 180도 돌림)
+  // E: 앞줄(경기장 쪽, 옅은 칸) E2~E8 과 뒷줄 E2~E8, 모서리 E1(오른쪽 위), E9·E-TABLE(왼쪽 위), 맨 뒤 SKY TABLE(E). S: 안쪽 S1~S5(S3 안쪽은 STANDING), 바깥 S1~S5, 맨 뒤 SKY TABLE(S)
+  // W: 한 줄 W1~W3, 프리미엄 T1·T2, W4~W6, 그 뒤 스카이박스. N: N5 = 원정석(AWAY, 두 줄 모두), N1~N4 = 중립응원석(홈 관중 쪽으로 셈, 울산 중립석과 같게), 맨 뒤 SKY TABLE(N)
+  // 좌석 수와 티켓링크 구역 이름은 2027 시즌 예매가 열리면 넣음(사용자). 안쪽 칸 이름은 '○○ 앞'으로 둠(구역 이름을 보고 맞춤)
+  daegu: { color: 'blue', venue: '대구iM뱅크PARK', venueAlt: ['대구iM뱅크파크', 'iM뱅크PARK', 'DGB대구은행파크'], host: '대구FC', name: '대구', geo: { frame: true, kx: 1.1, gap: 5, r: [12, 160], s: 1.2 },
+    layout: () => {
+      const TI = [14, 58], TO = [62, 122], TS = [126, 158], TB = [14, 122], ours = ['N5'], front = ids => ids.map(x => x && (x === 'S3' ? '스탠딩' : x + '앞'));
+      const E = ['E8', 'E7', 'E6', 'E5', 'E4', 'E3', 'E2'];  // 위쪽 면 왼쪽부터
+      arc(front(E), 0, 1, TI); arc(E, 0, 1, TO); arc(['스카이테이블E'], 0, 1, TS);
+      arc(['E9'], -0.5, 0, TI); arc(['E테이블'], -0.5, 0, TO); arc(['E1'], 1, 1.5, TB);
+      const S = ['S5', 'S4', 'S3', 'S2', 'S1'];  // 오른쪽 면 위부터
+      arc(front(S), 2, 3, TI); arc(S, 2, 3, TO); arc(['스카이테이블S'], 2, 3, TS);
+      // 아래쪽 면은 u 가 오른쪽에서 왼쪽으로: 화면 왼쪽부터 W1, W2, W3, 프리미엄 T1, T2, W4, W5, W6. W 줄은 한 줄이라 조금 두껍게(글자가 눕지 않게), 그 뒤 스카이박스
+      const W = ['W6', 'W5', 'W4', '프리미엄T2', '프리미엄T1', 'W3', 'W2', 'W1'], TW = [14, 84];
+      arc(W, 4, 5, TW); DECOR.push(['스카이박스', 4 + 2.5 / 8, 4 + 5.5 / 8, 88, 122]);
+      // 왼쪽 면은 u 가 아래에서 위로: 화면 위부터 N1, N2, N3, N4, N5(원정석)
+      const N = ['N4', 'N3', 'N2', 'N1'], n5 = 6 + 1 / 5;
+      arc(['N5'], 6, n5, TB, ours); arc(front(N), n5, 7, TI); arc(N, n5, 7, TO); arc(['스카이테이블N'], n5, 7, TS);
+      SECTIONS.forEach(x => { const n = { 스카이테이블E: 'SKY TABLE E', 스카이테이블S: 'SKY TABLE S', 스카이테이블N: 'SKY TABLE N', E테이블: 'E-TABLE', 프리미엄T1: '프리미엄 T1', 프리미엄T2: '프리미엄 T2', 스탠딩: 'S3 스탠딩' }[x.id] || (x.id.endsWith('앞') && x.id.slice(0, -1) + ' 앞'); if (n) x.name = n; });
+    } },
   // 강릉종합운동장 (강원 좌석도, 트랙 있는 타원): E 아래 E1~E9, 위 E10~E15·테이블석, 트랙 안 N1~N5(응원석), S 원정석 S2~S4, 중립응원석 S6~S10,
   // 모서리 자유석 A(오른쪽 위), B(왼쪽 위), C(왼쪽 아래), W8~W1(가운데 P 프리미엄 테이블석), 그 뒤 스카이 라운지. 춘천 홈경기는 다른 구장
   // 트랙 구장이지만 geo(c0 142 = 타원에 가까운 둥근 사각형)로 좌석도처럼 경기장을 바짝 둘러싼 스탠드 한 층 (회색 = 좌석도의 검은 스탠드, 자유석 말고는 팔지 않음).
@@ -2265,7 +2285,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.12.03 10:10';
+const APP_VERSION = '2026.12.06 22:58';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
