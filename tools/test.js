@@ -1509,13 +1509,16 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     await pg.waitForTimeout(400); r = await pg.evaluate(() => [state.rows.S2J.max, state.rows.S2L.max].join()); await pg.context().close();
     check('보기 화면: 더 새 총석 발행본은 S2L 을 587 로, 사람이 고친 S2J 532 는 그대로', r === '532,587', r);
   }
-  // 전북 N, S 2층 앞쪽 2B~2M 맨 앞줄 = 기본 막힌 좌석(150석 30, 95석 18), 새 경기마다 다시, 빗금 없음 (12/03 사용자)
+  // 전북 N, S 2층 앞쪽 맨 앞줄은 12/07 부터 기본 총석에서 뺌(기본 막힌 좌석 없음). 예전 기본값(-30)을 넣어 둔 브라우저는 지우고,
+  // 막힌 좌석이 든 칸에 그만큼 줄어든 총석이 오면 막힌 좌석을 지움(두 번 빠지지 않게), 빗금 없음
   {
-    const pg = await open(b, { url: URL + '?s=jeonbuk&test=incheon#edit' });
-    r = await pg.evaluate(() => { const o = [['N2B', 'N2H', 'S2F', 'S2M'].map(id => state.rows[id].block).join()];
-      state.rows.S2H.block = 29; newGame(); o.push(state.rows.N2H.block + ',' + state.rows.S2H.block); state.rows.N2H.max = 150; o.push(blockShare('N2H')); return o.join(' / '); });
+    const pg = await open(b, { url: URL + '?s=jeonbuk&test=incheon#edit', data: { 'jeonbuk/max.json': { updatedAt: '2026-12-07T09:30:00+09:00', max: { S2H: 120, S2K: 150 } } } });
+    r = await pg.evaluate(async () => { const o = [['N2B', 'N2H', 'S2F', 'S2M'].map(id => state.rows[id].block ?? '-').join()];
+      state.blockDefaults = { N2D: 30 }; state.rows.N2D.block = 30; state.rows.N2F.block = 30; defaultBlock(); o.push([state.rows.N2D.block ?? '-', state.rows.N2F.block].join());
+      Object.assign(state.rows.S2H, { max: 150, block: 30, fixed: false }); Object.assign(state.rows.S2K, { max: 140, block: 30, fixed: false }); await loadMax();
+      o.push([state.rows.S2H.max, state.rows.S2H.block ?? '-', state.rows.S2K.max, state.rows.S2K.block].join()); state.rows.N2F.max = 150; o.push(blockShare('N2F')); return o.join(' / '); });
     await pg.context().close();
-    check('전북 N, S 2층 앞쪽 맨 앞줄: 기본 막힌 좌석 18, 30, 30, 18, 새 경기에서 다시 30, 빗금 없음', r === '18,30,30,18 / 30,30 / 0', r);
+    check('전북 N, S 2층 앞줄: 기본 막힌 좌석 없음, 예전 기본값은 지우고 사람이 넣은 값은 둠, 줄어든 총석이 오면 막힌 좌석 지움(S2H 120), 늘면 그대로(S2K 150 -30), 빗금 없음', r === '-,-,-,- / -,30 / 120,-,150,30 / 0', r);
   }
   // 요약 글 복사: 맨 아래에 현황판 주소. 서울 경기(화면에 '북패'로 나옴)는 안양전, 시험 페이지 모두 주소 없이 (11/30 사용자)
   {
