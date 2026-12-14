@@ -596,10 +596,10 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
   }
 
   // 구장 버튼: 공유 버튼 아래 안양 홈, 원정 6곳, 경기별 기록. 지금 구장 표시, 마지막 집계 날짜
-  p = await open(b, { url: URL + '?s=gimcheon', data: { 'gimcheon/latest.json': { updatedAt: '2026-11-07T14:06:00+09:00', match: { opponent: '김천상무' }, sections: [] } } });
+  p = await open(b, { url: URL + '?s=pohang', data: { 'pohang/latest.json': { updatedAt: '2026-11-21T10:48:00+09:00', match: { opponent: '포항스틸러스' }, sections: [] } } });
   await p.waitForTimeout(1200);
   r = await p.evaluate(() => [...document.querySelectorAll('#stadiums a')].map(a => a.textContent + (a.getAttribute('aria-current') ? '*' : '')).join('|'));
-  check('구장 버튼: 안양 홈, 김천(지금, 11.07), 전북, 포항, 북패(서울), 울산, 인천, 대구(12/06), 경기별 기록 (놀티켓 구장 수원삼성, 수원FC, 부천, 강원은 11/20 뺌)', r === '안양 홈|김천11.07*|전북|포항|북패|울산|인천|대구|경기별 기록', r);
+  check('구장 버튼: 안양 홈, 전북, 포항(지금, 11.21), 북패(서울), 울산, 인천, 광주(12/14), 대구(12/06), 경기별 기록 (놀티켓 구장 수원삼성, 수원FC, 부천, 강원은 11/20 뺌, 김천은 12/14 뺌)', r === '안양 홈|전북|포항11.21*|북패|울산|인천|광주|대구|경기별 기록', r);
   await p.context().close();
 
   // 보기 화면: 발행본의 공식 관중(match.attendance, awayAttendance)과 원정석 등급 잔여를 읽음 (11/18 주석 뒤에 붙어 안 읽히던 것, 11/22 포항 4,677 이 안 보임)

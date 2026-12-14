@@ -194,7 +194,8 @@
 // r = 경기장 가장자리에서 바깥으로 거리, kx = 옆 스탠드 가로 배율(구단 좌석도의 가로:세로 비율에 맞춤), s = 지도 높이를 채우는 배율. 칸 이름(id)은 구단 좌석도 표기, 티켓링크 표기가 다르면 parseText 가 빈칸, 하이픈, 한글 앞말을 빼고 맞춰 봄
 // max: 구역별 총석 (김천은 11/07 티켓링크 좌석 그림으로 센 값, N11~N24 스탠드는 그날 미판매라 모름)
 const STADIUMS = {
-  gimcheon: { color: 'red', venue: '김천종합운동장', host: '김천상무', name: '김천', geo: { kx: 1.12, c0: 141, r: [230, 230] }, max: { E11: 305, E12: 336, E13: 346, E14: 334, E15: 307, E21: 229, E22: 272, E23: 422, E24: 273, E25: 230, E31: 269, E32: 338, E33: 321, E34: 270,
+  // hidden: 구장 버튼에서 뺌(12/14 사용자: 김천상무 연고지가 없어짐). 지난 원정 기록과 ?s=gimcheon 주소는 그대로
+  gimcheon: { hidden: true, color: 'red', venue: '김천종합운동장', host: '김천상무', name: '김천', geo: { kx: 1.12, c0: 141, r: [230, 230] }, max: { E11: 305, E12: 336, E13: 346, E14: 334, E15: 307, E21: 229, E22: 272, E23: 422, E24: 273, E25: 230, E31: 269, E32: 338, E33: 321, E34: 270,
     S11: 193, S12: 258, S13: 258, S14: 198, S21: 220, S22: 210, S23: 45, S24: 210, S25: 218,
     W11: 240, W12: 311, W13: 309, W14: 250, W21: 231, W22: 301, W23: 302, W24: 229, W31: 144, W32: 141, W33: 141, W34: 145, N1: 182, N2: 182, N3: 182, N4: 182 },
     // 티켓링크 좌석도: 위 E(안쪽 E11~15, 가운데 E21~25, 바깥 E31~34), 오른쪽 S(원정 쪽: 안쪽 S11~14, 바깥 S21~25),
@@ -441,6 +442,34 @@ const STADIUMS = {
       at(['W다', 'W나', 'W가'], [3.431, 3.54, 3.644, 3.746], T1); DECOR.push(['VIP', 4, 5.116, ...T1]); at(['WC', 'WD', 'WE', 'WF'], [5.116, 5.211, 5.308, 5.407, 5.509], T1);
       at(['W바', 'W마'], [3.484, 3.59, 3.693], T2); at(['WH', 'WI', 'WJ', 'WK', 'WL', 'WM'], [5.066, 5.129, 5.192, 5.257, 5.321, 5.388, 5.455], T2);
       SECTIONS.forEach(x => { if (x.id === '다이나믹테이블석') x.name = '다이나믹T'; });
+    } },
+  // 광주축구전용구장 (12/14 사용자 구역 안내도, 997 x 733. 광주FC 잔류). 안내도와 같은 방향: 위 E, 오른쪽 S, 아래 W, 왼쪽 N
+  // E: 뒷줄 L, K, J, I, H, G, 앞줄 F, E, D, C, B, A (A, B, G, H, I 는 응원석). W: 앞줄 A, B(간이 테이블석 포함), C, D, E, 뒷줄 F, G, (가운데 회색), I, J
+  // N(원정석)과 S 는 둥근 스탠드: 안쪽 줄(N 은 위부터 A~F, S 는 F~A), 바깥 줄(N 은 G~L, S 는 L~G). N 안쪽 가장자리는 중심 (580, 375) 반지름 290 인 원(안내도에서 맞춤),
+  // 안쪽 줄 290~333, 바깥 줄 335~359, 칸 경계는 그 중심에서 본 각도, 위아래 끝은 가로선(E 앞줄 위 186, E 뒷줄 위 159, W 앞줄 아래 552, 뒷줄 아래 578)에서 자름.
+  // S 는 N 을 안내도 가운데 세로선(x 515.5)에 대고 뒤집음. 좌표는 안내도 가운데(515.5, 377)를 현황판 가운데에 두고 1.18 배 (잔디가 둥근 스탠드 안에 들어가게)
+  gwangju: { color: 'yellow', venue: '광주축구전용구장', host: '광주FC', name: '광주', geo: { kx: 1, c0: 142, r: [4, 150], s: 1 },
+    layout: () => {
+      const K = 1.18, m = ([x, y]) => [+(CX + (x - 515.5) * K).toFixed(1), +(CY + (y - 377) * K).toFixed(1)];
+      const box = (id, x0, y0, x1, y1, more) => { const [a, b] = m([x0, y0]), [c, d] = m([x1, y1]); SECTIONS.push({ id, rect: [a, b, +(c - a).toFixed(1), +(d - b).toFixed(1)], ...more }); };
+      // E 뒷줄(y 159~181), 앞줄(y 186~227)
+      [['EL', 336, 389], ['EK', 391, 442], ['EJ', 446, 525], ['EI', 530, 583], ['EH', 586, 639], ['EG', 643, 695]].forEach(([id, a, b]) => box(id, a, 159, b, 181));
+      [['EF', 334, 401], ['EE', 405, 458], ['ED', 462, 514], ['EC', 517, 569], ['EB', 574, 626], ['EA', 630, 697]].forEach(([id, a, b]) => box(id, a, 186, b, 227));
+      // W 앞줄(y 527~550), 뒷줄(y 555~578), 뒷줄 가운데 회색은 좌석 아님
+      [['WA', 335, 402], ['WB', 405, 486], ['WC', 490, 542], ['WD', 545, 626], ['WE', 629, 696]].forEach(([id, a, b]) => box(id, a, 527, b, 550));
+      [['WF', 337, 388], ['WG', 391, 442], ['WI', 589, 639], ['WJ', 643, 695]].forEach(([id, a, b]) => box(id, a, 555, b, 578));
+      { const [a, b] = m([446, 555]), [c, d] = m([585, 578]); DECOR.push({ name: '', rect: [a, b, c - a, d - b] }); }
+      // 둥근 스탠드: 각도 a(도, 0 = 가운데 가로, + 아래)와 위아래 가로선 자르기. side -1 = N(왼쪽), +1 = S(오른쪽, x 515.5 에서 뒤집음)
+      const R = Math.PI / 180, cy = 375;
+      const arcCell = (id, side, r0, r1, a0, a1, ours) => {  // a0, a1: 숫자(도) 또는 { y } (그 가로선에서 자름)
+        const ang = (v, r) => typeof v === 'number' ? v : Math.asin(Math.max(-1, Math.min(1, (v.y - cy) / r))) / R;
+        const pt = (r, a) => { const x = 580 - r * Math.cos(a * R), y = cy + r * Math.sin(a * R); return m([side < 0 ? x : 1031 - x, y]); };
+        const n = 10, out = [], inn = [];
+        for (let i = 0; i <= n; i++) { const t = i / n; out.push(pt(r1, ang(a0, r1) + (ang(a1, r1) - ang(a0, r1)) * t)); inn.push(pt(r0, ang(a0, r0) + (ang(a1, r0) - ang(a0, r0)) * t)); }
+        SECTIONS.push({ id, poly: [...out, ...inn.reverse()], ...(ours && { ours: true }) }); };
+      const front = [{ y: 186 }, -25.1, -12.5, 1.2, 14.2, 28.4, 35], back = [{ y: 159 }, -28, -14.2, -1.3, 12, 25.2, { y: 578 }];
+      'ABCDEF'.split('').forEach((c, i) => { arcCell('N' + c, -1, 290, 333, front[i], front[i + 1], true); arcCell('S' + 'FEDCBA'[i], 1, 290, 333, front[i], front[i + 1]); });
+      'GHIJKL'.split('').forEach((c, i) => { arcCell('N' + c, -1, 335, 359, back[i], back[i + 1], true); arcCell('S' + 'LKJIHG'[i], 1, 335, 359, back[i], back[i + 1]); });
     } },
   // 대구iM뱅크PARK (12/06 사용자 구역 안내도, 2025.1 DGB대구은행파크에서 이름 바뀜). 구역 안내도와 같은 방향(위 W, 왼쪽 S, 오른쪽 N, 아래 E)과 모양으로:
   // 칸 좌표는 구역 안내도(1970 x 1706) 픽셀을 잔디(안내도 x 555~1440, y 575~1160)가 현황판 잔디와 겹치게 옮긴 값 (12/06 사용자: 돌려 그린 것은 구역도, 실제 경기장과 너무 다름)
@@ -2312,7 +2341,7 @@ const lamp = { installed: 0, version: 0, pings: {}, got: 0, zones: 0, rejected: 
 // 보내기 스크립트 최신 판 (fc-anyang-send.user.js 의 @version 과 같게. 자동 시험이 맞춰 봄). 설치된 판이 낮으면 입력 화면 맨 위 버튼을 눈에 띄게
 const SCRIPT_VERSION = 18;
 // 현황판 판: 커밋할 때 tools/pre-commit.sh 가 이 줄을 커밋 시각(KST)으로 바꿈. 화면 아래와 입력 화면 맨 위에 보여 수정이 반영됐는지 알 수 있게 (11/25 사용자)
-const APP_VERSION = '2026.12.07 09:29';
+const APP_VERSION = '2026.12.14 14:01';
 const hms = t => new Date(t).toTimeString().slice(0, 8);
 // Tampermonkey 저장소는 브라우저마다 따로: 티켓링크를 다른 브라우저에서 열면 신호가 안 옴 (램프에 이 브라우저 이름을 보여 줌)
 const BROWSER = (ua => /Whale\//.test(ua) ? '웨일' : /Edg\//.test(ua) ? '엣지' : /Chrome\//.test(ua) ? '크롬' : /Firefox\//.test(ua) ? '파이어폭스' : '이 브라우저')(navigator.userAgent);
@@ -2423,7 +2452,7 @@ const follow = () => { const all = latestAll(); return all.then(list => list.fin
 // 구장마다 마지막 발행 (raw 로 받아 API 횟수를 쓰지 않음, 최대 몇 분 늦을 수 있음)
 // 놀티켓 구장(seller)은 뺌 (11/20 사용자: 구역별 잔여가 안 나와 현황을 셀 수 없음). 구장 버튼, 최근 구장 따라가기, 시험 페이지에서 빠짐.
 // 칸 그림과 놀티켓 처리 코드는 남겨 둠 (다시 하게 되면 이 줄만 풀면 됨, 주소 ?s=suwon 으로는 열림)
-const SHOWN = Object.keys(STADIUMS).filter(k => !STADIUMS[k].seller);
+const SHOWN = Object.keys(STADIUMS).filter(k => !STADIUMS[k].seller && !STADIUMS[k].hidden);
 const latestAll = () => Promise.all(['anyang', ...SHOWN].map(id => (id === STADIUM && !TEST ? fetchData('latest.json') : fetch(`${RAW}${id === 'anyang' ? '' : id + '/'}latest.json?t=${Date.now()}`, { cache: 'no-cache' }))
   .then(r => r.ok ? r.json() : r.status === 404 ? null : undefined).catch(() => undefined).then(d => [id, d])));  // null: 발행 없음, undefined: 못 받음
 const newest = (all = latestAll()) => all.then(list => list.map(([id, d]) => [id, +new Date(d?.updatedAt) || 0]).reduce((a, b) => b[1] > a[1] ? b : a)[0]);
