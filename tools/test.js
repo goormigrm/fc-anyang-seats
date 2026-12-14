@@ -646,31 +646,31 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
 
   // 기본 주소(?s 없음) 보기 화면: 홈, 원정 중 가장 최근 발행으로. ?s=anyang 은 홈 그대로
   {
-    const G = { updatedAt: '2026-11-07T09:16:00+09:00', match: { opponent: '김천상무', kickoff: '2026-11-07T16:30:00+09:00' }, sections: [{ id: 'W12', remain: 196 }, { id: 'S11', remain: null, unsold: true }] };
+    const G = { updatedAt: '2026-11-07T09:16:00+09:00', match: { opponent: '포항스틸러스', kickoff: '2026-11-07T16:30:00+09:00' }, sections: [{ id: 'W1', remain: 196 }, { id: 'T1', remain: null, unsold: true }] };  // 12/14 김천은 구장 버튼에서 빠져 포항으로
     const Hm = { updatedAt: '2026-11-05T12:00:00+09:00', match: { opponent: '제주SK', kickoff: '2026-11-28T14:00:00+09:00' }, sections: [{ id: 'R10', remain: 26 }] };
     const land = async (url, g, h) => {
-      const pg = await open(b, { url, data: { 'gimcheon/latest.json': g, 'latest.json': h } });
+      const pg = await open(b, { url, data: { 'pohang/latest.json': g, 'latest.json': h } });
       await pg.waitForTimeout(1500);
-      const v = await pg.evaluate(() => ({ url: location.search, away: document.body.classList.contains('away'), W12: state.rows.W12?.remain, R10: state.rows.R10?.remain, S11: state.rows.S11?.off, svg: document.getElementById('board').innerHTML.includes('미판매') }));
+      const v = await pg.evaluate(() => ({ url: location.search, away: document.body.classList.contains('away'), W1: state.rows.W1?.remain, R10: state.rows.R10?.remain, T1: state.rows.T1?.off, svg: document.getElementById('board').innerHTML.includes('미판매') }));
       await pg.context().close();
       return v;
     };
     const a = await land(URL, G, Hm), h = await land(URL, { ...G, updatedAt: '2026-11-01T10:00:00+09:00' }, Hm), c = await land(URL + '?s=anyang', G, Hm);
-    check('기본 주소: 가장 최근 발행(김천)으로 가고 미판매도 받음, 홈이 최근이면 홈, ?s=anyang 은 홈', a.url === '?s=gimcheon&auto=' && a.away && a.W12 === 196 && a.S11 === true && a.svg
+    check('기본 주소: 가장 최근 발행(포항)으로 가고 미판매도 받음, 홈이 최근이면 홈, ?s=anyang 은 홈', a.url === '?s=pohang&auto=' && a.away && a.W1 === 196 && a.T1 === true && a.svg
       && h.url === '' && h.R10 === 26 && c.url === '?s=anyang' && !c.away && c.R10 === 26, JSON.stringify({ a, h, c }));
-    // 따라가는 화면: 지금 보는 구장(김천) 파일만 못 받았을 때(500) 더 오래된 홈으로 넘어가지 않음
-    const pf = await open(b, { url: URL, data: { 'gimcheon/latest.json': G, 'latest.json': Hm } });
-    await pf.waitForURL(/s=gimcheon/);
-    await pf.context().route(/gimcheon\/latest\.json/, r => r.fulfill({ status: 500, body: '' }));
+    // 따라가는 화면: 지금 보는 구장(포항) 파일만 못 받았을 때(500) 더 오래된 홈으로 넘어가지 않음
+    const pf = await open(b, { url: URL, data: { 'pohang/latest.json': G, 'latest.json': Hm } });
+    await pf.waitForURL(/s=pohang/);
+    await pf.context().route(/pohang\/latest\.json/, r => r.fulfill({ status: 500, body: '' }));
     await pf.evaluate(() => follow()); await pf.waitForTimeout(500);
     const stay = await pf.evaluate(() => location.search);
     await pf.context().close();
-    check('따라가는 화면: 지금 구장 파일을 못 받으면 홈으로 넘어가지 않음', stay === '?s=gimcheon&auto=', stay);
+    check('따라가는 화면: 지금 구장 파일을 못 받으면 홈으로 넘어가지 않음', stay === '?s=pohang&auto=', stay);
 
     // 퍼간 화면(?embed): 최근 구장으로, 열어 둔 사이 홈이 새로 발행되면 홈으로 (embed 유지), 좁은 iframe 도 가로판, 퍼가기 코드
-    const data = { 'gimcheon/latest.json': G, 'latest.json': Hm }, pg = await open(b, { url: wrap(URL + '?embed'), data });
+    const data = { 'pohang/latest.json': G, 'latest.json': Hm }, pg = await open(b, { url: wrap(URL + '?embed'), data });
     let fr = await inner(pg);
-    await fr.waitForURL(/s=gimcheon/); await pg.waitForTimeout(800);
+    await fr.waitForURL(/s=pohang/); await pg.waitForTimeout(800);
     const e1 = await fr.evaluate(() => [location.search, document.body.classList.contains('embed'), document.getElementById('board').getAttribute('viewBox'), getComputedStyle(document.getElementById('stadiumWrap')).display, embedCode()].join(' | '));
     data['latest.json'] = { ...Hm, updatedAt: '2026-11-07T12:00:00+09:00' };
     await fr.evaluate(() => follow());
@@ -678,10 +678,10 @@ const ingest = (page, text) => page.evaluate(t => { fcIngest(t); return { status
     fr = pg.mainFrame().childFrames()[0];
     const e2 = await fr.evaluate(() => [location.search, document.body.classList.contains('embed'), document.title, state.rows.R10.remain].join(' | '));
     await pg.context().close();
-    const pc = await open(b, { url: URL + '?s=gimcheon', data }), e3 = await pc.evaluate(() => embedCode());
+    const pc = await open(b, { url: URL + '?s=pohang', data }), e3 = await pc.evaluate(() => embedCode());
     await pc.context().close();
-    check('퍼간 화면(iframe 390px): 최근 구장(김천)으로, 홈이 새로 발행되면 홈으로 따라감, 좁아도 가로판, 퍼가기 코드는 어느 화면에서나 따라가는 ?embed',
-      /^\?embed=&s=gimcheon&auto= \| true \| 0 0 1280 1062 \| none \| <iframe src="[^"]*index\.html\?embed" title="FC안양 예매 현황" style="width:100%;aspect-ratio:1280\/1062/.test(e1)
+    check('퍼간 화면(iframe 390px): 최근 구장(포항)으로, 홈이 새로 발행되면 홈으로 따라감, 좁아도 가로판, 퍼가기 코드는 어느 화면에서나 따라가는 ?embed',
+      /^\?embed=&s=pohang&auto= \| true \| 0 0 1280 1062 \| none \| <iframe src="[^"]*index\.html\?embed" title="FC안양 예매 현황" style="width:100%;aspect-ratio:1280\/1062/.test(e1)
       && e2 === '?embed= | true | FC안양 예매현황 | 26' && /index\.html\?embed"/.test(e3), JSON.stringify({ e1, e2, e3 }));
   }
 
